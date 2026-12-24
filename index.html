@@ -925,6 +925,29 @@ details.collapsible summary { cursor: pointer; font-weight: 600; color: var(--pr
   </style>
 </head>
 <body>
+<style>
+#gate{position:fixed;inset:0;z-index:99999;background:#eef4f5;display:grid;place-items:center;overflow:auto;color:#18333c;padding:16px}
+#gate[hidden],#gate:not([hidden])~.app-shell{display:none!important}
+#gate form{box-sizing:border-box;width:min(400px,100%);background:white;border-radius:20px;padding:30px;box-shadow:0 16px 60px #19394912}
+#gate input,#gate button{box-sizing:border-box;width:100%;padding:12px;border:1px solid #c6d6da;border-radius:10px;margin:6px 0 14px;font:inherit}
+#gate button{background:#006e69;color:white;cursor:pointer}
+#gate p{font-size:13px;line-height:1.7;margin:12px 0;color:#465e68}
+#gate #notice{color:#ae3f25}
+#account{max-width:108px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:600px){#account{max-width:64px;padding:6px}}
+</style>
+<div id="gate"><form id="auth">
+<small>机械制造技术基础 · 期末复习</small>
+<h2 id="authTitle" style="margin:16px 0">登录复习站</h2>
+<label>用户名<input name="nickname" required maxlength="20" minlength="2" placeholder="2–20 个汉字、字母、数字、_ 或 -" autocomplete="username"></label>
+<label>6 位 PIN<input name="pin" required type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="current-password"></label>
+<label hidden id="repeat">确认 PIN<input name="again" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
+<p>站点使用东京区 Supabase 保存用户名、PIN 验证信息、访问时间和复习进度，用于私人访客统计和跨设备同步。可使用昵称，请勿复用银行卡 PIN。登录有效期 30 天，公用设备用完请退出。</p>
+<p role="alert" id="notice"></p>
+<button type="submit">登录并继续</button>
+<button type="button" id="switchMode" style="background:white;color:#006e69">首次使用？注册账号</button>
+</form></div>
+<script src="./account.js"></script>
   <div class="app-shell">
     <!-- ==================== SIDEBAR ==================== -->
     <aside class="sidebar" aria-label="主导航">
@@ -1011,7 +1034,7 @@ details.collapsible summary { cursor: pointer; font-weight: 600; color: var(--pr
             <h2 class="page-title-desktop" id="desktop-page-title">复习总览</h2>
           </div>
 
-          <div class="topbar-right">
+          <div class="topbar-right"><button class="btn btn-sm btn-surface" id="account" type="button"></button>
             <button type="button" class="search-trigger" id="btn-open-search" aria-label="全局搜索">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               <span class="search-trigger-label">搜题目 / 简答 / 公式…</span>
@@ -2145,12 +2168,12 @@ const FLASHCARDS = [
       mcq: {}, tf: {}, fill: {}, saRate: {}, favs: {}, dofDone: {}, drawChecks: {}, examHistory: []
     };
   }
-  let state = loadState();
+  let state = defaultState();
   function loadState() {
     try { return Object.assign(defaultState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); }
     catch { return defaultState(); }
   }
-  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+  function saveState() { window.reviewSave(state); }
 
   const ui = {
     lab3dId: 'tool',
@@ -2912,9 +2935,10 @@ const FLASHCARDS = [
     setInterval(updateCountdown, 1000);
   }
 
-  document.addEventListener('DOMContentLoaded', () => { bindGlobal(); applyTheme(); updateCountdown(); renderChrome(); gotoTab(state.tab || 'dash'); });
+  document.addEventListener('DOMContentLoaded', () => { window.reviewLogin(data => { state = Object.assign(defaultState(), data); bindGlobal(); applyTheme(); updateCountdown(); renderChrome(); gotoTab(state.tab || 'dash'); }); });
 })();
 
   </script>
 </body>
 </html>
+
