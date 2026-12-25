@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>机械制造技术基础 · 期末冲刺复习工作台（卢秉恒第4版）</title>
-  <meta name="description" content="卢秉恒《机械制造技术基础》（第4版）总复习 PPT 精简冲刺站：30单选+22判断+20填空+14简答+5计算原题+2合1计算器+3套离线3D演示+12张闪卡+表6-1神表+105分模拟考。" />
+  <meta name="description" content="卢秉恒《机械制造技术基础》（第4版）总复习 PPT 精简冲刺站：30单选+22判断+20填空+14简答+7计算(5核心+2拓展)+3合1计算器+外圆车刀四视图实验室+3套离线3D演示+12张闪卡+表6-1神表+105分模拟考。" />
   <style>
 /* ==================== 精密图册 · Swiss Drafting Monograph UI ====================
  * Synthesized from: chinese-web-typography, anthropics/frontend-design,
@@ -813,20 +813,79 @@ body[data-theme="dark"] .chip.active { background: var(--primary); border-color:
 /* ==================== CALC / SVG / TABLES ==================== */
 .svg-stage { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; }
 .svg-stage svg { display: block; width: 100%; height: auto; max-width: 100%; }
-.control-row { display: grid; grid-template-columns: 98px 1fr 52px; gap: 10px; align-items: center; padding: 5px 0; }
+.calc-svg-box { padding: 10px 12px; display: flex; justify-content: center; }
+.calc-svg-box svg { width: 100%; max-width: 490px; height: auto; }
+.calc-svg-box.compact svg { max-width: 440px; }
+.tool-bp-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .tool-bp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bp-panel {
+  background: var(--card); border: 1px solid var(--border-soft); border-radius: 7px;
+  padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;
+}
+.bp-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.bp-panel-head strong { color: var(--fg); font-weight: 700; }
+.bp-panel svg { width: 100%; height: auto; display: block; }
+.preset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.preset-label { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-inline-end: 2px; }
+.control-row { display: grid; grid-template-columns: 104px 1fr 52px; gap: 10px; align-items: center; padding: 4px 0; }
 .control-row label { font-size: 12.5px; font-weight: 600; color: var(--fg-soft); }
 .control-row input[type="range"] { width: 100%; accent-color: var(--primary); }
 .control-val { font-size: 12.5px; font-weight: 700; color: var(--primary); text-align: end; }
 
+.sign-drill-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .sign-drill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sign-drill-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+}
+.sign-drill-card.ok { border-color: var(--ok-border); background: var(--ok-soft); }
+.sign-drill-card.err { border-color: var(--err-border); background: var(--err-soft); }
+.sign-drill-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+
 .calc-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.calc-workbench-pane { padding: 14px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border-soft); }
+.calc-split { display: grid; gap: 14px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px) { .calc-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
 .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 .field input, .field select { width: 100%; }
 .formula-box {
   padding: 10px 13px; border-radius: 7px;
-  background: var(--surface); border: 1px solid var(--border-soft);
-  font-family: var(--font-mono); font-size: 12.2px; line-height: 1.7;
+  background: var(--card); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 12.1px; line-height: 1.72;
   overflow-x: auto; color: var(--fg);
 }
+.formula-box .f-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.formula-box .f-res {
+  margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-strong);
+  font-size: 12.75px; font-weight: 700; color: var(--primary);
+}
+.chain-svg-wrap { margin-top: 8px; background: var(--card); border: 1px solid var(--border-soft); border-radius: 7px; padding: 8px; overflow-x: auto; }
+.chain-svg-wrap svg { display: block; width: 100%; height: auto; min-width: 300px; }
+.calc-card { transition: border-color 150ms var(--ease-out); }
+.calc-card.mastered { border-color: var(--ok-border); }
+.calc-card.fuzzy { border-color: var(--warn-border); }
+.calc-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.calc-check-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 8px; padding: 9px 11px; border-radius: 7px;
+  background: var(--surface); border: 1px solid var(--border-soft);
+}
+.calc-ans-feedback { font-size: 12.25px; font-weight: 600; }
+.calc-trap-note {
+  margin-top: 8px; padding: 8px 11px; border-radius: 7px;
+  background: var(--warn-soft); border: 1px solid var(--warn-border);
+  font-size: 12.25px; line-height: 1.55; color: var(--fg-soft);
+}
+.calc-rubric {
+  margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-soft);
+  font-size: 12px; color: var(--muted); line-height: 1.5;
+}
+.calc-rubric strong { color: var(--fg-soft); }
+.calc-comp-table tr.active-row td { background: var(--primary-soft); font-weight: 600; }
+.time-bar { display: flex; height: 18px; border-radius: 5px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0 6px; }
+.time-seg { display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; }
+.time-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--fg-soft); }
+.time-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-inline-end: 4px; vertical-align: middle; }
 .step-list { margin: 4px 0 0; padding-inline-start: 18px; font-size: 13.25px; line-height: 1.72; color: var(--fg-soft); }
 .step-list strong { color: var(--fg); font-weight: 600; }
 .step-list li { margin-bottom: 6px; }
@@ -983,7 +1042,7 @@ details.collapsible summary { cursor: pointer; font-weight: 600; color: var(--pr
         <button type="button" class="nav-item" data-tab="calc">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="14" y1="18" x2="16" y2="18"/></svg>
           <span class="nav-label">计算与绘图</span>
-          <span class="nav-badge">5</span>
+          <span class="nav-badge tabular" id="sb-calc-badge">0/7</span>
         </button>
         <button type="button" class="nav-item" data-tab="analysis">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
@@ -1072,7 +1131,7 @@ details.collapsible summary { cursor: pointer; font-weight: 600; color: var(--pr
               <div class="hero-meta-line">总复习 PPT 76 页精简版 · Ch.2–Ch.6 核心考点</div>
               <h2 class="hero-title">12月26日下午 5、6 节<br/><span class="nowrap">PPT 重点瘦身冲刺工作台</span></h2>
               <p class="hero-desc">
-                已按老师总复习 PPT 剔除非重点章节与超纲内容，浓缩为 <span class="nowrap"><strong>72 道客观题</strong>、</span><span class="nowrap"><strong>14 道必背简答</strong>、</span><span class="nowrap"><strong>5 道计算原题</strong></span>及 <span class="nowrap"><strong>3 套离线 3D 演示</strong>，</span>含 <span class="nowrap"><strong>表 6-1 神表</strong>、</span><span class="nowrap"><strong>12 张闪卡</strong></span>与 <span class="nowrap"><strong>105 分模拟考</strong>。</span>
+                已按老师总复习 PPT 剔除非重点章节与超纲内容，浓缩为 <span class="nowrap"><strong>72 道客观题</strong>、</span><span class="nowrap"><strong>14 道必背简答</strong>、</span><span class="nowrap"><strong>7 道计算题</strong>（5 核心原题+2 拓展）</span>及 <span class="nowrap"><strong>3 套离线 3D 演示</strong>，</span>含 <span class="nowrap"><strong>外圆车刀四视图自测</strong>、</span><span class="nowrap"><strong>表 6-1 神表</strong>、</span><span class="nowrap"><strong>12 张闪卡</strong></span>与 <span class="nowrap"><strong>105 分模拟考</strong>。</span>
               </p>
               <div class="hero-actions">
                 <button type="button" class="btn btn-primary btn-lg" data-goto-tab="lab3d">进入 3D 互动演示</button>
@@ -1113,9 +1172,9 @@ details.collapsible summary { cursor: pointer; font-weight: 600; color: var(--pr
               <div class="kpi-sub" id="kpi-sa-sub">全 PPT 直出要点</div>
             </div>
             <div class="kpi-cell" data-goto-tab="calc">
-              <div class="kpi-label"><span>计算与绘图 · 20分</span><span class="tabular">5</span></div>
-              <div class="kpi-val tabular">5 + 2器</div>
-              <div class="kpi-sub">PPT 例 1 / 例 9 / 图 6-16</div>
+              <div class="kpi-label"><span>计算与绘图 · 20分</span><span class="tabular">7</span></div>
+              <div class="kpi-val tabular">7 + 3器</div>
+              <div class="kpi-sub tabular" id="kpi-calc-sub">5 核心 + 2 拓展 · 四视图</div>
             </div>
             <div class="kpi-cell" data-goto-tab="lab3d">
               <div class="kpi-label"><span>3D 影棚实验</span><span class="tabular">3</span></div>
@@ -1257,86 +1316,217 @@ details.collapsible summary { cursor: pointer; font-weight: 600; color: var(--pr
 
         <!-- ==================== VIEW 5: CALC & DRAWING ==================== -->
         <section id="view-calc" class="stack-md hidden">
+          <!-- 1) 外圆车刀四视图与绘图自测实验室 -->
           <div class="card">
             <div class="card-header">
               <div>
-                <h3 class="card-title">外圆车刀基本角度交互标注（2D 三视图自测 · 配合 3D 影棚）</h3>
-                <p class="card-sub">拖动滑块实时变化几何角度；可隐藏标注默画自测</p>
+                <h3 class="card-title">外圆车刀标注角度四视图实验室（Pᵣ / Pₒ / Pₛ / Pₒ′ · 10 分绘图必考）</h3>
+                <p class="card-sub">严格按国标正交平面参考系绘制剖面线、剖切符号 O—O / O′—O′ 与运动方向；拖动滑块实时联动，支持隐藏标注默画与判角快练</p>
               </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" data-open-3d="tool">打开 3D 车刀影棚</button>
-                <button type="button" class="btn btn-teal btn-sm" id="btn-tool-labels">隐藏角度标注</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <div class="seg-tabs" id="tool-mode-tabs">
+                  <button type="button" class="seg-tab active" data-tmode="explore">示范联动</button>
+                  <button type="button" class="seg-tab" data-tmode="blind">默画自测</button>
+                  <button type="button" class="seg-tab" data-tmode="drill">判角快练</button>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-open-3d="tool">3D 车刀影棚</button>
                 <button type="button" class="btn btn-surface btn-sm" id="btn-tool-reset">恢复默认</button>
               </div>
             </div>
-            <div class="three-col svg-stage" id="tool-lab-svgs"></div>
-            <div class="two-col-eq" style="margin-top:10px;">
-              <div>
-                <div class="control-row"><label>前角 γ₀</label><input type="range" id="sl-go" min="-10" max="25" value="15"/><span class="control-val tabular" id="val-go">+15°</span></div>
-                <div class="control-row"><label>后角 α₀</label><input type="range" id="sl-ao" min="3" max="15" value="8"/><span class="control-val tabular" id="val-ao">8°</span></div>
-                <div class="control-row"><label>主偏角 κᵣ</label><input type="range" id="sl-kr" min="30" max="90" value="45"/><span class="control-val tabular" id="val-kr">45°</span></div>
-                <div class="control-row"><label>副偏角 κᵣ′</label><input type="range" id="sl-krp" min="5" max="30" value="15"/><span class="control-val tabular" id="val-krp">15°</span></div>
-                <div class="control-row"><label>刃倾角 λₛ</label><input type="range" id="sl-ls" min="-10" max="10" value="0"/><span class="control-val tabular" id="val-ls">0°</span></div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;" id="tool-derived"></div>
-              </div>
-              <div style="padding:9px 11px;border-radius:9px;background:var(--surface);border:1px solid var(--border-soft);">
-                <strong style="font-size:12.5px;">考场手绘 10 分评分要点清单</strong>
-                <div class="checklist" id="draw-checklist" style="margin-top:3px;"></div>
-              </div>
-            </div>
-          </div>
 
-          <div class="card">
-            <h3 class="card-title" style="margin-bottom:8px;">2 合 1 离线实时计算器（直击 PPT 例 9 与 例 1）</h3>
-            <div class="two-col-eq">
-              <div style="padding:10px;border-radius:9px;background:var(--surface);border:1px solid var(--border-soft);">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-                  <strong class="small">① 极值法工艺尺寸链（默认 PPT 例 9）</strong>
-                  <button type="button" class="btn btn-sm btn-surface" id="btn-chain-add">+ 添加环</button>
+            <div id="tool-explore-pane">
+              <div class="preset-row" id="tool-preset-row">
+                <span class="preset-label">经典刀型预设：</span>
+              </div>
+              <div class="svg-stage">
+                <div class="tool-bp-grid" id="tool-lab-svgs"></div>
+              </div>
+              <div class="two-col-eq" style="margin-top:12px;">
+                <div>
+                  <div class="control-row"><label>前角 γ₀</label><input type="range" id="sl-go" min="-10" max="25" value="15"/><span class="control-val tabular" id="val-go">+15°</span></div>
+                  <div class="control-row"><label>后角 α₀</label><input type="range" id="sl-ao" min="3" max="15" value="8"/><span class="control-val tabular" id="val-ao">8°</span></div>
+                  <div class="control-row"><label>主偏角 κᵣ</label><input type="range" id="sl-kr" min="30" max="90" value="45"/><span class="control-val tabular" id="val-kr">45°</span></div>
+                  <div class="control-row"><label>副偏角 κᵣ′</label><input type="range" id="sl-krp" min="5" max="30" value="15"/><span class="control-val tabular" id="val-krp">15°</span></div>
+                  <div class="control-row"><label>刃倾角 λₛ</label><input type="range" id="sl-ls" min="-10" max="10" value="0"/><span class="control-val tabular" id="val-ls">0°</span></div>
+                  <div class="control-row"><label>副后角 α₀′</label><input type="range" id="sl-aop" min="3" max="15" value="6"/><span class="control-val tabular" id="val-aop">6°</span></div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;" id="tool-derived"></div>
+                  <p class="xs text-muted" style="margin:6px 0 0;">注：平前刀面下副正交前角按 <code>tan γ₀′ = tan γ₀·cos(κᵣ+κᵣ′) + tan λₛ·sin(κᵣ+κᵣ′)</code> 实时联动。</p>
                 </div>
-                <div class="table-wrap"><table class="data-table">
-                  <thead><tr><th>环名</th><th>增/减</th><th>基本</th><th>ES</th><th>EI</th><th></th></tr></thead>
-                  <tbody id="calc-chain-rows"></tbody>
+                <div style="padding:10px 12px;border-radius:9px;background:var(--surface);border:1px solid var(--border-soft);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+                    <strong style="font-size:12.5px;">考场手绘 10 分评分要点清单</strong>
+                    <span class="xs text-muted tabular" id="draw-chk-count">0/6</span>
+                  </div>
+                  <div class="checklist" id="draw-checklist"></div>
+                </div>
+              </div>
+              <details class="collapsible" style="margin-top:10px;">
+                <summary>展开六大标注角度「测量平面 / 正负规则 / 工程作用」速查表</summary>
+                <div class="table-wrap" style="margin-top:6px;"><table class="data-table">
+                  <thead><tr><th>角度</th><th>测量平面</th><th>定义与正负规定</th><th>主要作用</th></tr></thead>
+                  <tbody>
+                    <tr><td class="fw-700">前角 γ₀</td><td>正交平面 Pₒ</td><td>前刀面与 Pᵣ 夹角；Pᵣ 在实体外为 +，实体内为 −</td><td>增大更锋利轻快，但刀头强度与散热下降</td></tr>
+                    <tr><td class="fw-700">后角 α₀</td><td>正交平面 Pₒ</td><td>主后刀面与 Pₛ 夹角；Pₛ 在实体外为 +，实体内为 −</td><td>减小主后刀面与过渡面摩擦；过大削弱刀刃</td></tr>
+                    <tr><td class="fw-700">主偏角 κᵣ</td><td>基面 Pᵣ</td><td>主刃投影与假定进给方向 f 夹角（常用 30°~90°）</td><td>减小可拉长散热刃段，但增大背向力 F_y</td></tr>
+                    <tr><td class="fw-700">副偏角 κᵣ′</td><td>基面 Pᵣ</td><td>副刃投影与进给反方向夹角（常用 5°~15°）</td><td>减小可降残留面积粗糙度；过小易摩擦振动</td></tr>
+                    <tr><td class="fw-700">刃倾角 λₛ</td><td>切削平面 Pₛ</td><td>主刃与 Pᵣ 夹角；刀尖最高为 +，最低为 −</td><td>控制排屑方向（+ 流向待加工面，护已加工面 / − 流向已加工面，护刀尖抗冲击）</td></tr>
+                    <tr><td class="fw-700">副后角 α₀′</td><td>副正交平面 Pₒ′</td><td>副后刀面与副切削平面 Pₛ′ 夹角（常同 α₀ 或略小）</td><td>减小副后刀面与已加工表面摩擦（勿误写 Pₒ！）</td></tr>
+                  </tbody>
                 </table></div>
-                <div class="formula-box" id="calc-chain-out" style="margin-top:6px;"></div>
-              </div>
+              </details>
+            </div>
 
-              <div style="padding:10px;border-radius:9px;background:var(--surface);border:1px solid var(--border-soft);">
-                <strong class="small" style="display:block;margin-bottom:6px;">② V 形块定位误差速算器（PPT 例 1）</strong>
-                <div class="field" style="margin-bottom:6px;">
-                  <label>计算模式</label>
-                  <select class="select" id="lc-mode">
-                    <option value="vblock">V 形块定位外圆（L₁/L₂/L₃）</option>
-                    <option value="mandrel">定位套/心轴间隙配合</option>
-                  </select>
+            <div id="tool-drill-pane" class="hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <span class="small text-muted">6 道绘图高频易错判角题：直击参考平面归属与「外正内负 / 高正低负」符号判定</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="badge badge-primary tabular" id="tool-drill-score">0 / 6</span>
+                  <button type="button" class="btn btn-sm btn-surface" id="btn-drill-reset">重做快练</button>
                 </div>
-                <div id="lc-vblock-box" class="calc-grid">
-                  <div class="field"><label>外圆公差 T(d)</label><input type="number" step="0.001" class="input tabular" id="lc-td" value="0.016"/></div>
-                  <div class="field"><label>夹角 α (°)</label><input type="number" step="1" class="input tabular" id="lc-alpha" value="90"/></div>
-                  <div class="field"><label>尺寸标注基准</label><select class="select" id="lc-ref"><option value="bottom">L₃ 下母线（减 T/2）</option><option value="center">L₁ 轴心线（无重合）</option><option value="top">L₂ 上母线（加 T/2）</option></select></div>
+              </div>
+              <div class="sign-drill-grid" id="tool-drill-grid"></div>
+            </div>
+          </div>
+
+          <!-- 2) 3 合 1 离线实时计算工作台 -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom:10px;">
+              <div>
+                <h3 class="card-title">3 合 1 离线实时计算工作台（覆盖 PPT 全部核心公式）</h3>
+                <p class="card-sub">支持正算 / 反算尺寸链、实时双圆 V 形块矢量图、心轴偏心间隙图与鼓形 / 单件工时定额核算</p>
+              </div>
+              <div class="seg-tabs" id="calc-wb-tabs">
+                <button type="button" class="seg-tab active" data-ctab="chain">① 工艺尺寸链</button>
+                <button type="button" class="seg-tab" data-ctab="loc">② 定位误差</button>
+                <button type="button" class="seg-tab" data-ctab="sys">③ 鼓形与工时</button>
+              </div>
+            </div>
+
+            <!-- Pane 1: 工艺尺寸链 -->
+            <div id="calc-pane-chain" class="calc-workbench-pane">
+              <div class="preset-row">
+                <span class="preset-label">题型模板：</span>
+                <button type="button" class="chip active" id="btn-chain-ex9">PPT 例 9（正算 Z₃）</button>
+                <button type="button" class="chip" id="btn-chain-ex516">题 5-16（反算 H）</button>
+                <button type="button" class="chip" id="btn-chain-blank">3 环通用模板</button>
+                <div class="seg-tabs" id="chain-mode-tabs" style="margin-inline-start:auto;">
+                  <button type="button" class="seg-tab active" data-chmode="forward">正算封闭环 A₀</button>
+                  <button type="button" class="seg-tab" data-chmode="inverse">反算未知环 X</button>
                 </div>
-                <div id="lc-mandrel-box" class="calc-grid hidden">
-                  <div class="field"><label>孔公差 T_D</label><input type="number" step="0.001" class="input tabular" id="lc-tD" value="0.021"/></div>
-                  <div class="field"><label>轴公差 T_d</label><input type="number" step="0.001" class="input tabular" id="lc-td2" value="0.013"/></div>
-                  <div class="field"><label>最小间隙 X_min</label><input type="number" step="0.001" class="input tabular" id="lc-xmin" value="0.007"/></div>
-                  <div class="field"><label>基准不重合 Δⱼᵦ</label><input type="number" step="0.001" class="input tabular" id="lc-djb" value="0.023"/></div>
+              </div>
+              <div class="calc-split">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+                    <strong class="small" id="chain-tbl-title">组成环清单（极值法）</strong>
+                    <button type="button" class="btn btn-sm btn-surface" id="btn-chain-add">+ 添加组成环</button>
+                  </div>
+                  <div class="table-wrap"><table class="data-table">
+                    <thead><tr><th>环名</th><th>性质</th><th>基本(mm)</th><th>ES</th><th>EI</th><th></th></tr></thead>
+                    <tbody id="calc-chain-rows"></tbody>
+                  </table></div>
+                  <div id="chain-target-box" class="hidden" style="margin-top:8px;padding:9px 11px;border-radius:7px;background:var(--card);border:1px solid var(--border);">
+                    <div class="xs fw-700" style="margin-bottom:6px;color:var(--primary);">反算目标：填写已知封闭环 A₀ 与未知环 X 在方程中的符号</div>
+                    <div class="calc-grid">
+                      <div class="field"><label>封闭环名</label><input class="input" id="ch-a0-name" value="t (闭)"/></div>
+                      <div class="field"><label>A₀ 基本尺寸</label><input type="number" step="0.01" class="input tabular" id="ch-a0-nom" value="4"/></div>
+                      <div class="field"><label>A₀ ES</label><input type="number" step="0.001" class="input tabular" id="ch-a0-es" value="0.16"/></div>
+                      <div class="field"><label>A₀ EI</label><input type="number" step="0.001" class="input tabular" id="ch-a0-ei" value="0"/></div>
+                      <div class="field"><label>未知环名 / 符号</label><select class="select" id="ch-x-sign"><option value="1">X 为增环 (+X)</option><option value="-1">X 为减环 (−X)</option></select></div>
+                    </div>
+                  </div>
                 </div>
-                <div class="formula-box" id="lc-out" style="margin-top:8px;font-size:11.6px;"></div>
+                <div>
+                  <div class="formula-box" id="calc-chain-out"></div>
+                  <div class="chain-svg-wrap" id="calc-chain-svg"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 2: 定位误差 -->
+            <div id="calc-pane-loc" class="calc-workbench-pane hidden">
+              <div class="preset-row">
+                <span class="preset-label">快速切换：</span>
+                <button type="button" class="chip" id="btn-loc-ex1">例 1 数值（φ20, 90°, L₃）</button>
+                <button type="button" class="chip" id="btn-loc-a60">α = 60° 对比</button>
+                <button type="button" class="chip" id="btn-loc-a120">α = 120° 对比</button>
+                <button type="button" class="chip" id="btn-loc-h7g6">心轴 H7/g6 间隙</button>
+              </div>
+              <div class="calc-split">
+                <div class="stack-sm">
+                  <div class="field">
+                    <label>定位方式</label>
+                    <select class="select" id="lc-mode">
+                      <option value="vblock">V 形块定位外圆（L₁ / L₂ / L₃ 三基准全对比）</option>
+                      <option value="mandrel">定位套 / 心轴间隙配合（任意方向 vs 单侧贴紧）</option>
+                    </select>
+                  </div>
+                  <div id="lc-vblock-box" class="calc-grid">
+                    <div class="field"><label>外圆公差 T(d) (mm)</label><input type="number" step="0.001" min="0" class="input tabular" id="lc-td" value="0.016"/></div>
+                    <div class="field"><label>V 形块夹角 α (°)</label><input type="number" step="1" min="20" max="160" class="input tabular" id="lc-alpha" value="90"/></div>
+                    <div class="field"><label>当前高亮基准</label><select class="select" id="lc-ref"><option value="bottom">L₃ 下母线（反向相减）</option><option value="center">L₁ 轴心线（基准重合）</option><option value="top">L₂ 上母线（同向相加）</option></select></div>
+                  </div>
+                  <div id="lc-mandrel-box" class="calc-grid hidden">
+                    <div class="field"><label>孔公差 T_D (mm)</label><input type="number" step="0.001" min="0" class="input tabular" id="lc-tD" value="0.021"/></div>
+                    <div class="field"><label>轴公差 T_d (mm)</label><input type="number" step="0.001" min="0" class="input tabular" id="lc-td2" value="0.013"/></div>
+                    <div class="field"><label>最小间隙 X_min (mm)</label><input type="number" step="0.001" min="0" class="input tabular" id="lc-xmin" value="0.007"/></div>
+                    <div class="field"><label>基准不重合 Δⱼᵦ (mm)</label><input type="number" step="0.001" min="0" class="input tabular" id="lc-djb" value="0.023"/></div>
+                  </div>
+                  <div class="formula-box" id="lc-out"></div>
+                  <div class="table-wrap" id="lc-comp-wrap"></div>
+                </div>
+                <div class="chain-svg-wrap" id="lc-svg" style="margin-top:0;"></div>
+              </div>
+            </div>
+
+            <!-- Pane 3: 鼓形弯曲 & 单件时间定额 -->
+            <div id="calc-pane-sys" class="calc-workbench-pane hidden">
+              <div class="two-col-eq">
+                <div style="padding:12px;border-radius:8px;background:var(--card);border:1px solid var(--border);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                    <strong class="small">A. 顶尖间细长轴鼓形误差（PPT P70 图 6-16）</strong>
+                    <button type="button" class="btn btn-sm btn-surface" data-open-3d="stiff">看 3D</button>
+                  </div>
+                  <div class="calc-grid">
+                    <div class="field"><label>跨中让刀量 y (mm)</label><input type="number" step="0.005" min="0" class="input tabular" id="sys-y" value="0.045"/></div>
+                    <div class="field"><label>两端让刀量 y₀ (mm)</label><input type="number" step="0.005" min="0" class="input tabular" id="sys-y0" value="0"/></div>
+                    <div class="field"><label>辅助刚度措施</label><select class="select" id="sys-steady"><option value="0">无中心架（两顶尖）</option><option value="1">跨中加中心架（跨度减半估算 y′≈y/8）</option></select></div>
+                  </div>
+                  <div class="formula-box" id="sys-drum-out" style="margin-top:8px;"></div>
+                  <div class="chain-svg-wrap" id="sys-drum-svg"></div>
+                </div>
+
+                <div style="padding:12px;border-radius:8px;background:var(--card);border:1px solid var(--border);">
+                  <strong class="small" style="display:block;margin-bottom:8px;">B. 单件时间定额核算（PPT P65–P66）</strong>
+                  <div class="calc-grid">
+                    <div class="field"><label>T_基本 (min)</label><input type="number" step="0.1" min="0" class="input tabular" id="tm-tb" value="2.5"/></div>
+                    <div class="field"><label>T_辅助 (min)</label><input type="number" step="0.1" min="0" class="input tabular" id="tm-ta" value="0.6"/></div>
+                    <div class="field"><label>服务率 %（2~7%）</label><input type="number" step="0.5" min="0" max="20" class="input tabular" id="tm-ks" value="4"/></div>
+                    <div class="field"><label>休息率 %（常取 2%）</label><input type="number" step="0.5" min="0" max="20" class="input tabular" id="tm-kr" value="2"/></div>
+                    <div class="field"><label>准终时间 T_准终 (min)</label><input type="number" step="1" min="0" class="input tabular" id="tm-tpz" value="20"/></div>
+                    <div class="field"><label>批量 N (件)</label><input type="number" step="1" min="1" class="input tabular" id="tm-n" value="50"/></div>
+                  </div>
+                  <div class="formula-box" id="sys-time-out" style="margin-top:8px;"></div>
+                  <div id="sys-time-bar"></div>
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- 3) 7 道计算母题与高频拓展 -->
           <div class="card">
             <div class="card-header">
               <div>
-                <h3 class="card-title">5 道 PPT 核心计算母题（含例 1 与例 9 原题）</h3>
-                <p class="card-sub">聚焦 V 形块 L₁/L₂/L₃、阶梯轴尺寸链 Z₃ 与顶尖鼓形误差 Δd=2y</p>
+                <h3 class="card-title">7 道 PPT 计算题精练（5 核心母题 + 2 高频拓展）</h3>
+                <p class="card-sub">每题配精确工程示意图、自测核对、易错提醒与「载入计算器验证」；练习状态自动同步云端</p>
               </div>
-              <div class="filter-bar" id="calc-cat-chips">
-                <button type="button" class="chip active" data-ccat="all">全部 (5)</button>
-                <button type="button" class="chip" data-ccat="loc">V形块定位 (2)</button>
-                <button type="button" class="chip" data-ccat="chain">尺寸链 (2)</button>
-                <button type="button" class="chip" data-ccat="sys">鼓形弯曲 (1)</button>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+                <span class="badge badge-primary tabular" id="calc-master-badge">已掌握 0 / 7</span>
+                <div class="filter-bar" id="calc-cat-chips">
+                  <button type="button" class="chip active" data-ccat="all">全部 (7)</button>
+                  <button type="button" class="chip" data-ccat="loc">定位误差 (3)</button>
+                  <button type="button" class="chip" data-ccat="chain">尺寸链 (2)</button>
+                  <button type="button" class="chip" data-ccat="sys">鼓形与工时 (2)</button>
+                </div>
               </div>
             </div>
             <div class="stack-sm" id="calc-list"></div>
@@ -1991,67 +2181,135 @@ const SA_BANK = [
   }
 ];
 
-// ==================== 5 道 PPT 原题母题计算 ====================
+// ==================== 7 道 PPT 计算题精练（5 核心母题 + 2 高频拓展） ====================
 const CALC_BANK = [
   {
-    id: 'c1', cat: 'loc', ch: 4, src: 'PPT 例 1（P43–P51）', trap: true, svgType: 'vblock_l123',
+    id: 'c1', cat: 'loc', core: true, ch: 4, src: 'PPT 例 1（P43–P51）', trap: true, svgType: 'vblock_l123',
     title: '【必考原题】V 形块定位外圆铣槽 L1 / L2 / L3 三种尺寸的定位误差推导',
     problem: '一批工件外圆已加工合格（直径 d±T(d)/2），现用夹角为 α 的 V 形块定位铣宽度为 b 的键槽。若要求保证槽底尺寸分别为 L₁（到轴心线 O）、L₂（到上母线 M）、L₃（到下母线 N），试分别推导三种尺寸要求的定位误差 Δ_dw。',
     finalAns: 'L₁: T(d)/(2sin(α/2))；L₂: +T(d)/2；L₃: −T(d)/2',
+    check: { type: 'choice', prompt: '快速自检：上母线 L₂ 的 Δ_jb 与 Δ_jw 方向关系是？', opts: ['同向相加（+T/2）', '反向相减（−T/2）', '基准重合（0）'], ans: 0 },
+    trapNote: '考场高频丢分：① 把分母写成 sin α 而非 sin(α/2)；② 记反 L₂ 与 L₃ 的加减号（记住「上加下减」，因圆变小时 O 与 M 同降、N 相对 O 上移）。',
+    rubric: '基准分析 3 分 + Δ_jw 推导 3 分 + L₁/L₂/L₃ 三式及方向说明 4 分',
+    preset: { tab: 'loc', mode: 'vblock', td: 0.016, alpha: 90, ref: 'top' },
     steps: [
-      '<strong>共同基准位移误差</strong>：外圆轴线为定位基准，理论圆中心为对刀基准。由 ΔO′CO″ 得 <code>Δ_jw = o′c / sin(α/2) = T(d) / (2 sin(α/2))</code>。',
+      '<strong>共同基准位移误差</strong>：外圆轴线为定位基准，理论圆中心为对刀基准。直径由最大变最小时，两切点连线几何关系得 <code>Δ_jw = o′c / sin(α/2) = T(d) / (2 sin(α/2))</code>。',
       '<strong>1）L₁（工序基准 = 外圆轴线 O）</strong>：与定位基准重合 ⇒ <code>Δ_jb = 0</code>，故 <code>Δ_dw1 = Δ_jw = T(d) / (2 sin(α/2))</code>。',
       '<strong>2）L₂（工序基准 = 外圆上母线 M）</strong>：<code>Δ_jb = T(d)/2</code>。直径从大变小时，M 相对 O 向下移，O 相对对刀基准也向下移，<strong>两者同向相加</strong> ⇒ <code>Δ_dw2 = T(d)/2 + T(d)/(2 sin(α/2))</code>。',
       '<strong>3）L₃（工序基准 = 外圆下母线 N）</strong>：<code>Δ_jb = T(d)/2</code>。直径从大变小时，N 相对 O 向上移，O 相对对刀基准向下移，<strong>两者反向相减</strong> ⇒ <code>Δ_dw3 = T(d)/(2 sin(α/2)) − T(d)/2</code>。'
     ]
   },
   {
-    id: 'c2', cat: 'loc', ch: 4, src: 'PPT 例 1 数值拓展', svgType: 'vblock_keyway',
+    id: 'c2', cat: 'loc', core: true, ch: 4, src: 'PPT 例 1 数值拓展', svgType: 'vblock_keyway',
     title: '90° V 形块定位外圆铣槽下母线尺寸数值计算',
     problem: '某轴类零件外圆直径 d = φ20(0/−0.016) mm，置于 α = 90° 的 V 形块中铣键槽，标注槽深至外圆下母线（同 L₃）。求定位误差 Δ_dw3。',
     finalAns: '0.00331 mm',
+    check: { type: 'num', prompt: '输入 Δ_dw3（mm）', target: 0.0033137, tol: 0.00015, unit: 'mm' },
+    trapNote: '不要把公差 T(d) 误代为直径 20 mm，也不要忘记减去 Δ_jb = T(d)/2 = 0.008 mm（若误加会算出 L₂ = 0.01931 mm）。',
+    rubric: '提取 T(d)/α 2 分 + Δ_jw 与 Δ_jb 4 分 + 符号合成与数值单位 4 分',
+    preset: { tab: 'loc', mode: 'vblock', td: 0.016, alpha: 90, ref: 'bottom' },
     steps: [
-      '<strong>提取公差与夹角</strong>：<code>T(d) = 0.016 mm</code>，<code>α/2 = 45°</code>，<code>sin 45° ≈ 0.7071</code>。',
-      '<strong>计算分项</strong>：<code>Δ_jw = 0.016 / (2×0.7071) ≈ 0.011314 mm</code>；<code>Δ_jb = 0.016 / 2 = 0.008 mm</code>。',
-      '<strong>反向相减</strong>：<code>Δ_dw3 = 0.011314 − 0.008 = 0.003314 ≈ 0.00331 mm</code>。'
+      '<strong>提取公差与夹角</strong>：<code>T(d) = 0 − (−0.016) = 0.016 mm</code>，<code>α/2 = 45°</code>，<code>sin 45° = √2/2 ≈ 0.7071</code>。',
+      '<strong>计算分项</strong>：<code>Δ_jw = 0.016 / (2 × 0.7071) ≈ 0.011314 mm</code>；<code>Δ_jb = 0.016 / 2 = 0.008 mm</code>。',
+      '<strong>反向相减</strong>：<code>Δ_dw3 = 0.011314 − 0.008 = 0.003314 ≈ 0.00331 mm</code>（对比：L₁ = 0.01131 mm，L₂ = 0.01931 mm）。'
     ]
   },
   {
-    id: 'c3', cat: 'chain', ch: 5, src: 'PPT 例 9（P61–P64）', trap: true, svgType: 'ex9_chain',
+    id: 'c6', cat: 'loc', core: false, ch: 4, src: 'PPT P41–42 拓展', svgType: 'mandrel_gap',
+    title: '【高频拓展】定位销/心轴间隙配合的定位误差计算（任意方向 vs 单侧贴紧）',
+    problem: '工件孔径 D = φ25(+0.021/0) mm 套在水平定位心轴 d = φ25(−0.007/−0.020) mm 上加工槽（设孔轴心线与工序基准间的基准不重合误差 Δ_jb = 0.023 mm）。分别求① 任意方向变动时、② 重力单侧贴紧时的 Δ_jw 及总定位误差 Δ_dw。',
+    finalAns: '任意方向 Δ_dw = 0.064 mm；单侧贴紧 Δ_dw = 0.040 mm',
+    check: { type: 'num', prompt: '输入「任意方向」总 Δ_dw（mm）', target: 0.064, tol: 0.001, unit: 'mm' },
+    trapNote: '两种工况公式切勿混用：任意方向用最大间隙 X_max = T_D + T_d + X_min（包含最小间隙！）；单侧定向靠紧时 X_min 被抵消，只取 (T_D + T_d)/2。',
+    rubric: '公差与 X_min 3 分 + 任意方向 Δ_jw/Δ_dw 4 分 + 单侧贴紧 Δ_jw/Δ_dw 3 分',
+    preset: { tab: 'loc', mode: 'mandrel', tD: 0.021, td2: 0.013, xmin: 0.007, djb: 0.023 },
+    steps: [
+      '<strong>提取公差与最小间隙</strong>：<code>T_D = 0.021 mm</code>，<code>T_d = −0.007 − (−0.020) = 0.013 mm</code>，<code>X_min = D_min − d_max = 0 − (−0.007) = 0.007 mm</code>，<code>X_max = T_D + T_d + X_min = 0.041 mm</code>。',
+      '<strong>1）任意方向变动</strong>：<code>Δ_jw = X_max = 0.041 mm</code>；总定位误差 <code>Δ_dw = Δ_jb + Δ_jw = 0.023 + 0.041 = 0.064 mm</code>。',
+      '<strong>2）单侧贴紧（靠下母线接触）</strong>：<code>Δ_jw = (X_max − X_min)/2 = (T_D + T_d)/2 = 0.017 mm</code>；总定位误差 <code>Δ_dw = 0.023 + 0.017 = 0.040 mm</code>。'
+    ]
+  },
+  {
+    id: 'c3', cat: 'chain', core: true, ch: 5, src: 'PPT 例 9（P61–P64）', trap: true, svgType: 'ex9_chain',
     title: '【必考原题】阶梯轴工艺尺寸链验算工序 3 及端面 II 工序余量 Z₃',
     problem: '加工阶梯轴：① 粗车面 I、II 至 A₁=28(0/−0.52)、A₂=35(0/−0.34)；② 调头精车面 1 得 A₃=26(0/−0.28)；③ 再调头精车面 I、II 至设计尺寸 A₄=25(0/−0.14)、A₅=35(0/−0.17)。试建立尺寸链验算端面 II 的工序余量 Z₃。',
     finalAns: 'Z₃ = 1(+0.31 / −0.62) mm',
+    check: { type: 'num', prompt: '输入 Z₃ 的上偏差 ES（mm，如 +0.31）', target: 0.31, tol: 0.01, unit: 'mm' },
+    trapNote: '减环求偏差务必交叉相减：ES(Z₃) 减去的是 EI(减环)，EI(Z₃) 减去的是 ES(减环)！同时验算 Z₃min = 1 − 0.62 = 0.38 mm > 0 确保不会切空。',
+    rubric: '画闭环图并判增减环 4 分 + 基本尺寸与 ES/EI 4 分 + 最小余量验算结论 2 分',
+    preset: { tab: 'chain', id: 'ex9' },
     steps: [
-      '<strong>建立工艺尺寸链（封闭环 Z₃）</strong>：按端面箭头追踪闭环，确定 <strong>A₃、A₂ 为增环</strong>，<strong>A₄、A₅ 为减环</strong>。',
+      '<strong>建立工艺尺寸链（封闭环 Z₃）</strong>：按端面箭头追踪闭环（<code>1 → A₃ → I粗 → A₂ → II粗 → Z₃ ← II精 ← A₅ ← I精 ← A₄ ← 1</code>），确定 <strong>A₃、A₂ 为增环</strong>，<strong>A₄、A₅ 为减环</strong>（A₁ 不在该闭环内）。',
       '<strong>基本尺寸</strong>：<code>Z₃ = A₃ + A₂ − A₄ − A₅ = 26 + 35 − 25 − 35 = 1 mm</code>。',
-      '<strong>上偏差 ES</strong>：<code>ES = ES(A₃)+ES(A₂)−EI(A₄)−EI(A₅) = 0 + 0 − (−0.14) − (−0.17) = +0.31 mm</code>。',
-      '<strong>下偏差 EI</strong>：<code>EI = EI(A₃)+EI(A₂)−ES(A₄)−ES(A₅) = −0.28 − 0.34 − 0 − 0 = −0.62 mm</code>。',
-      '<strong>结论</strong>：<code>Z₃ = 1(+0.31 / −0.62) mm</code>（最小余量 0.38 mm &gt; 0，最大余量 1.31 mm，满足加工要求）。'
+      '<strong>上偏差 ES</strong>：<code>ES = ES(A₃) + ES(A₂) − EI(A₄) − EI(A₅) = 0 + 0 − (−0.14) − (−0.17) = +0.31 mm</code>。',
+      '<strong>下偏差 EI</strong>：<code>EI = EI(A₃) + EI(A₂) − ES(A₄) − ES(A₅) = (−0.28) + (−0.34) − 0 − 0 = −0.62 mm</code>。',
+      '<strong>验算结论</strong>：<code>Z₃ = 1(+0.31 / −0.62) mm</code>；<code>Z₃min = 0.38 mm &gt; 0</code>，<code>Z₃max = 1.31 mm</code>，公差 <code>T = 0.93 mm</code>，满足加工要求。'
     ]
   },
   {
-    id: 'c4', cat: 'chain', ch: 5, src: '教材 题5-16 巩固', svgType: 'shaft_keyway_chain',
-    title: '齿轮轴键槽铣削工序尺寸 H 换算（尺寸链经典巩固）',
-    problem: '要求保证磨后轴径 φ28(+0.008/+0.024) mm 和键槽深 t = 4(0/+0.16) mm。工艺：① 车外圆至 φ28.5(0/−0.1) mm；② 铣键槽至尺寸 H；③ 热处理；④ 磨外圆至 φ28(+0.008/+0.024) mm。求工序尺寸 H。',
-    finalAns: 'H = 4.25(−0.004 / +0.098) mm',
+    id: 'c4', cat: 'chain', core: true, ch: 5, src: '教材 题5-16 巩固', svgType: 'shaft_keyway_chain',
+    title: '齿轮轴键槽铣削工序尺寸 H 换算（尺寸链反算经典巩固）',
+    problem: '要求保证磨后轴径 d₂ = φ28(+0.024/+0.008) mm 和键槽深 t = 4(+0.16/0) mm。工艺：① 车外圆至 d₁ = φ28.5(0/−0.1) mm；② 铣键槽至工序尺寸 H（自粗车上母线至槽底）；③ 热处理；④ 磨外圆至 d₂。求工序尺寸 H。',
+    finalAns: 'H = 4.25(+0.098 / −0.004) mm',
+    check: { type: 'num', prompt: '输入 H 的上偏差 ES（mm，如 +0.098）', target: 0.098, tol: 0.003, unit: 'mm' },
+    trapNote: '直径必须先除以 2 折算为半径 R₁、R₂ 再入链！切忌把 φ28.5 和 φ28 直接代入键槽深度链，否则余量误差放大一倍。',
+    rubric: '半径折算与封闭环判定 3 分 + 增减环方程 3 分 + ES/EI 反算及结果 4 分',
+    preset: { tab: 'chain', id: 'ex516' },
     steps: [
-      '<strong>半径折算</strong>：<code>R₁ = 14.25(−0.050/0)</code>（减环），<code>R₂ = 14(+0.004/+0.012)</code>（增环），键槽深 <code>t = 4(0/+0.16)</code> 为间接保证的<strong>封闭环</strong>，<code>H</code> 为增环。',
-      '<strong>方程</strong>：<code>t = H + R₂ − R₁</code> ⇒ 基本尺寸 <code>H = 4 − 14 + 14.25 = 4.25 mm</code>。',
-      '<strong>极限偏差</strong>：由 <code>+0.16 = ES(H) + 0.012 − (−0.050)</code> ⇒ <code>ES(H) = +0.098 mm</code>；由 <code>0 = EI(H) + 0.004 − 0</code> ⇒ <code>EI(H) = −0.004 mm</code>。',
-      '<strong>结果</strong>：<code>H = 4.25(−0.004 / +0.098) mm</code>。'
+      '<strong>半径折算</strong>：<code>R₁ = 14.25(0/−0.050)</code>（减环），<code>R₂ = 14(+0.012/+0.004)</code>（增环）；键槽深 <code>t = 4(+0.16/0)</code> 为间接保证的<strong>封闭环</strong>，<code>H</code> 为增环。',
+      '<strong>闭环方程</strong>：<code>t = H + R₂ − R₁</code> ⇒ 基本尺寸 <code>H = t − R₂ + R₁ = 4 − 14 + 14.25 = 4.25 mm</code>。',
+      '<strong>极限偏差反算</strong>：由 <code>ES(t) = ES(H) + ES(R₂) − EI(R₁)</code> 得 <code>+0.16 = ES(H) + 0.012 − (−0.050)</code> ⇒ <code>ES(H) = +0.098 mm</code>；由 <code>EI(t) = EI(H) + EI(R₂) − ES(R₁)</code> 得 <code>0 = EI(H) + 0.004 − 0</code> ⇒ <code>EI(H) = −0.004 mm</code>。',
+      '<strong>结果</strong>：<code>H = 4.25(+0.098 / −0.004) mm</code>（验算公差：<code>0.050 + 0.008 + 0.102 = 0.160 = T(t)</code>）。'
     ]
   },
   {
-    id: 'c5', cat: 'sys', ch: 6, src: 'PPT P70 图6-16',
+    id: 'c5', cat: 'sys', core: true, ch: 6, src: 'PPT P70 图6-16', svgType: 'drum_error',
     title: '顶尖间车削细长轴的鼓形误差计算（Δd = d₁ − d₂ = 2y）',
     problem: '在前后两顶尖间车削细长光轴，当背向力 F_y = 600 N、工件跨中抗弯刚度远低于两端时，测得跨中最大弹性让刀量为 y = 0.045 mm，两端让刀近似为 0。试说明工件最终形状并求圆柱度/直径差 Δd。',
     finalAns: '鼓形，Δd = 0.090 mm',
+    check: { type: 'num', prompt: '输入直径差 Δd（mm）', target: 0.09, tol: 0.002, unit: 'mm' },
+    trapNote: '切记半径让刀 y 引起直径方向误差翻倍 Δd = 2y（不要直接填 0.045 mm！）；形状是「中间粗、两头细」的鼓形（若为卡盘悬臂梁才是锥形）。',
+    rubric: '受力与刚度变化原因 3 分 + 鼓形形状判定 3 分 + Δd=2y 数值与改进措施 4 分',
+    preset: { tab: 'sys', y: 0.045, y0: 0, steady: 0 },
     steps: [
-      '<strong>物理原因</strong>：工件跨中截面刚度最低，背向力 F_y 引起最大向外挠曲让刀 y，实际背吃刀量减小 y，故跨中比两端更粗。',
+      '<strong>物理原因</strong>：工件跨中截面抗弯刚度最低，背向力 F_y 引起最大向外挠曲让刀 y，实际背吃刀量减小 y，故跨中切得少、比两端更粗。',
       '<strong>形状判定</strong>：形成“中间粗、两头细”的<strong>鼓形误差</strong>（如 PPT P70 图 6-16 所示）。',
-      '<strong>直径差计算</strong>：<code>Δd = d₁ − d₂ = 2y = 2 × 0.045 = 0.090 mm</code>。改进：跨中加装中心架或采用跟刀架。'
+      '<strong>直径差计算</strong>：<code>Δd = d₁ − d₂ = 2y = 2 × 0.045 = 0.090 mm</code>。<strong>改进</strong>：跨中加装中心架或采用跟刀架（也可减小 F_y 或增大主偏角 κᵣ）。'
+    ]
+  },
+  {
+    id: 'c7', cat: 'sys', core: false, ch: 5, src: 'PPT P65–P66 拓展', svgType: 'single_time',
+    title: '【高频拓展】单件时间定额 T_单件 与成批核算时间计算',
+    problem: '某车削工序测得基本时间 T_基本 = 2.5 min，辅助时间 T_辅助 = 0.6 min；工作地点服务时间率取操作时间的 4%（教材范围 2%~7%），休息与自然需要时间率取 2%。若成批生产批量 N = 50 件，准备与终结时间 T_准终 = 20 min，求单件时间 T_单件 与单件核算时间 T_核。',
+    finalAns: 'T_单件 = 3.286 min；T_核 = 3.686 min',
+    check: { type: 'num', prompt: '输入 T_单件（min）', target: 3.286, tol: 0.01, unit: 'min' },
+    trapNote: '服务时间与休息时间的基数是「操作时间 = T_基本 + T_辅助」，不是只乘 T_基本！也别把 T_准终 直接加到 T_单件 上（应除以批量 N）。',
+    rubric: '操作时间 2 分 + 服务/休息时间 4 分 + T_单件 与 T_准终/N 核算 4 分',
+    preset: { tab: 'sys', tb: 2.5, ta: 0.6, ks: 4, kr: 2, tpz: 20, n: 50 },
+    steps: [
+      '<strong>操作时间</strong>：<code>T_操作 = T_基本 + T_辅助 = 2.5 + 0.6 = 3.100 min</code>。',
+      '<strong>服务与休息时间</strong>：<code>T_服务 = 3.100 × 4% = 0.124 min</code>；<code>T_休息 = 3.100 × 2% = 0.062 min</code>。',
+      '<strong>单件时间</strong>：<code>T_单件 = 3.100 + 0.124 + 0.062 = 3.286 min</code>。',
+      '<strong>成批单件核算时间</strong>：<code>T_核 = T_单件 + T_准终 / N = 3.286 + 20 / 50 = 3.686 min</code>。'
     ]
   }
+];
+
+const TOOL_PRESETS = [
+  { id: '45deg', label: '45° 外圆车刀', go: 15, ao: 8, kr: 45, krp: 15, ls: 0, aop: 6 },
+  { id: '90deg', label: '90° 偏刀（阶梯轴）', go: 12, ao: 8, kr: 90, krp: 10, ls: 0, aop: 8 },
+  { id: 'neg', label: '硬质合金负前角', go: -6, ao: 6, kr: 45, krp: 15, ls: -4, aop: 6 },
+  { id: 'finish', label: '精车正刃倾 (+6°)', go: 20, ao: 10, kr: 60, krp: 12, ls: 6, aop: 8 },
+  { id: 'rough', label: '粗车抗冲击 (−6°)', go: 5, ao: 6, kr: 45, krp: 15, ls: -6, aop: 6 }
+];
+
+const TOOL_SIGN_DRILL = [
+  { id: 'td1', q: '在正交平面 Pₒ 中，若基面 Pᵣ 落在刀具实体之内，前角 γ₀ 的正负号为？', opts: ['正值 (+γ₀)', '负值 (−γ₀)', '0°'], ans: 1, exp: 'PPT P11 口诀：Pᵣ 在实体外为正，实体内为负（如负前角硬质合金车刀）。' },
+  { id: 'td2', q: '在正交平面 Pₒ 中，若切削平面 Pₛ 落在刀具实体之外，后角 α₀ 的正负号为？', opts: ['正值 (+α₀)', '负值 (−α₀)', '0°'], ans: 0, exp: 'PPT P14：Pₛ 在实体外为正，这样主后刀面才能离开已加工面减小摩擦。' },
+  { id: 'td3', q: '在切削平面 Pₛ 中，当刀尖是主切削刃上的最高点时，刃倾角 λₛ 及切屑流向为？', opts: ['+λₛ，流向待加工表面', '−λₛ，流向已加工表面', '0°'], ans: 0, exp: 'PPT P8：刀尖最高 ⇒ +λₛ，切屑流向待加工表面（不划伤已加工面，宜精车）；刀尖最低 ⇒ −λₛ，切屑流向已加工表面（护刀尖抗冲击，宜粗车/断续切削）。' },
+  { id: 'td4', q: '副后角 α₀′ 应该在以下哪一个参考平面中画出并度量？', opts: ['正交平面 Pₒ', '基面 Pᵣ', '副正交平面 Pₒ′'], ans: 2, exp: 'PPT P18：主角度在 Pₒ，副后角 α₀′ 务必写在副正交平面 Pₒ′ 内！' },
+  { id: 'td5', q: '主偏角 κᵣ 与副偏角 κᵣ′ 均在哪一个参考平面内度量，且刀尖角 εᵣ 等于？', opts: ['基面 Pᵣ，εᵣ = 180°−κᵣ−κᵣ′', '正交平面 Pₒ，εᵣ = 90°−κᵣ−κᵣ′', '切削平面 Pₛ，εᵣ = κᵣ+κᵣ′'], ans: 0, exp: 'PPT P5–P6：κᵣ、κᵣ′ 在基面 Pᵣ 内度量，且 κᵣ + κᵣ′ + εᵣ = 180°。' },
+  { id: 'td6', q: '正交平面 Pₒ 内，前角 γ₀、楔角 β₀、后角 α₀ 满足的恒等关系是？', opts: ['γ₀ + β₀ + α₀ = 180°', 'γ₀ + β₀ + α₀ = 90°', 'β₀ = γ₀ + α₀'], ans: 1, exp: 'Pᵣ 与 Pₛ 相互垂直（90°），故楔角 β₀ = 90° − γ₀ − α₀。' }
 ];
 
 // ==================== 六点定位自由度交互分析题（6 题，对应 PPT P34–P40） ====================
@@ -2165,7 +2423,7 @@ const FLASHCARDS = [
       theme: 'light',
       examDateIso: META.examDateIso,
       tab: 'dash',
-      mcq: {}, tf: {}, fill: {}, saRate: {}, favs: {}, dofDone: {}, drawChecks: {}, examHistory: []
+      mcq: {}, tf: {}, fill: {}, saRate: {}, favs: {}, dofDone: {}, drawChecks: {}, calcDone: {}, examHistory: []
     };
   }
   let state = defaultState();
@@ -2179,14 +2437,18 @@ const FLASHCARDS = [
     lab3dId: 'tool',
     quizType: 'mcq', quizCh: 0, quizFilter: 'all', quizIdx: 0,
     saCh: 0, saMode: 'cloze', saFilter: 'all',
-    calcCat: 'all', atlasSel: 'n2', reviewMode: 'wrong',
+    calcCat: 'all', calcTab: 'chain', chainMode: 'forward', calcPreset: 'ex9',
+    atlasSel: 'n2', reviewMode: 'wrong',
     fcIdx: 0, fcFlipped: false, fcOrder: [],
-    tool: { go: 15, ao: 8, kr: 45, krp: 15, ls: 0, showLabels: true },
+    toolMode: 'explore',
+    tool: { go: 15, ao: 8, kr: 45, krp: 15, ls: 0, aop: 6, showLabels: true },
+    drillAns: {},
+    calcSelf: {},
     chainRows: [
-      { name: 'A₃ (增)', nom: 26, es: 0, ei: -0.28, sign: 1 },
-      { name: 'A₂ (增)', nom: 35, es: 0, ei: -0.34, sign: 1 },
-      { name: 'A₄ (减)', nom: 25, es: 0, ei: -0.14, sign: -1 },
-      { name: 'A₅ (减)', nom: 35, es: 0, ei: -0.17, sign: -1 }
+      { name: 'A₃', nom: 26, es: 0, ei: -0.28, sign: 1 },
+      { name: 'A₂', nom: 35, es: 0, ei: -0.34, sign: 1 },
+      { name: 'A₄', nom: 25, es: 0, ei: -0.14, sign: -1 },
+      { name: 'A₅', nom: 35, es: 0, ei: -0.17, sign: -1 }
     ],
     activeExam: null, examTimerId: null
   };
@@ -2295,10 +2557,15 @@ const FLASHCARDS = [
     ui.lab3dId = id;
     gotoTab('lab3d');
   }
+  function getCalcMasterCount() {
+    return CALC_BANK.filter(c => (state.calcDone || {})[c.id] === 2).length;
+  }
   function renderChrome() {
     const st = getStats();
     $('#sb-quiz-badge').textContent = `${st.objDone}/${st.objTotal}`;
     $('#sb-sa-badge').textContent = `${st.saMaster}/${SA_BANK.length}`;
+    const cb = $('#sb-calc-badge');
+    if (cb) cb.textContent = `${getCalcMasterCount()}/${CALC_BANK.length}`;
     const wb = $('#sb-wrong-badge');
     if (st.wrongCount > 0) { wb.textContent = st.wrongCount; wb.classList.remove('hidden'); } else wb.classList.add('hidden');
     $('#sb-total-pct').textContent = `${st.totalPct}%`;
@@ -2313,6 +2580,8 @@ const FLASHCARDS = [
     $('#kpi-obj-acc').textContent = st.objDone ? `正确率 ${Math.round(st.objOk / st.objDone * 100)}%` : '点击开始刷题';
     $('#kpi-sa-done').textContent = `${st.saMaster} / ${SA_BANK.length}`;
     $('#kpi-sa-sub').textContent = `模糊 ${st.saFuzzy} · 待背 ${SA_BANK.length - st.saMaster - st.saFuzzy}`;
+    const kcs = $('#kpi-calc-sub');
+    if (kcs) kcs.textContent = `已掌握 ${getCalcMasterCount()}/${CALC_BANK.length} · 例1/例9/四视图`;
     $('#kpi-wrong-val').textContent = `${st.wrongCount} / ${st.favCount}`;
 
     const totalPts = EXAM_BLUEPRINT.reduce((s, b) => s + b.points, 0);
@@ -2533,34 +2802,285 @@ const FLASHCARDS = [
     $$('[data-sa-fav]', wrap).forEach(b => b.onclick = () => toggleFav(b.dataset.saFav));
   }
 
-  // ==================== VIEW 5: CALC & 2D TOOL LAB ====================
+  // ==================== VIEW 5: 4-VIEW TOOL DRAWING STUDIO ====================
+  function toolDerived(t) {
+    const rad = d => d * Math.PI / 180;
+    const beta = 90 - t.go - t.ao;
+    const eps = 180 - t.kr - t.krp;
+    const gopRad = Math.atan(Math.tan(rad(t.go)) * Math.cos(rad(t.kr + t.krp)) + Math.tan(rad(t.ls)) * Math.sin(rad(t.kr + t.krp)));
+    const gop = gopRad * 180 / Math.PI;
+    const betap = 90 - gop - t.aop;
+    return { beta, eps, gop, betap };
+  }
+
+  function makeToolSvgPr(t, showLabels, uid) {
+    const rad = d => d * Math.PI / 180;
+    const eps = 180 - t.kr - t.krp;
+    const tipX = 184, tipY = 178, ap = 36;
+    const unY = tipY - ap;
+    const stepX = tipX - ap / Math.tan(rad(t.kr));
+    const Lm = 84, Ls = 76;
+    const mX = tipX - Lm * Math.cos(rad(t.kr)), mY = tipY - Lm * Math.sin(rad(t.kr));
+    const sX = tipX + Ls * Math.cos(rad(t.krp)), sY = tipY - Ls * Math.sin(rad(t.krp));
+    // Section cutting plane lines O-O (perp main edge) and O'-O' (perp secondary edge)
+    const n1x = Math.sin(rad(t.kr)), n1y = -Math.cos(rad(t.kr));
+    const midMx = (tipX + mX) / 2, midMy = (tipY + mY) / 2;
+    const oo1 = { x: midMx - 30 * n1x, y: midMy - 30 * n1y };
+    const oo2 = { x: midMx + 32 * n1x, y: midMy + 32 * n1y };
+    const n2x = -Math.sin(rad(t.krp)), n2y = -Math.cos(rad(t.krp));
+    const midSx = (tipX + sX) / 2, midSy = (tipY + sY) / 2;
+    const op1 = { x: midSx - 24 * n2x, y: midSy - 24 * n2y };
+    const op2 = { x: midSx + 26 * n2x, y: midSy + 26 * n2y };
+    const lbl = (x, y, txt, col = 'var(--cad-angle)', anc = 'middle', sz = '12') =>
+      showLabels ? `<text x="${x}" y="${y}" fill="${col}" font-size="${sz}" font-weight="700" text-anchor="${anc}">${txt}</text>`
+      : `<text x="${x}" y="${y}" fill="var(--muted)" font-size="11.5" font-weight="700" text-anchor="${anc}">?</text>`;
+    const shY1 = Math.min(mY - 14, 78), shY2 = Math.min(sY - 18, 86);
+    const arcKr = `M ${tipX - 46} ${tipY} A 46 46 0 0 1 ${(tipX - 46 * Math.cos(rad(t.kr))).toFixed(1)} ${(tipY - 46 * Math.sin(rad(t.kr))).toFixed(1)}`;
+    const arcKrp = `M ${tipX + 52} ${tipY} A 52 52 0 0 0 ${(tipX + 52 * Math.cos(rad(t.krp))).toFixed(1)} ${(tipY - 52 * Math.sin(rad(t.krp))).toFixed(1)}`;
+    const arcEps = `M ${(tipX - 28 * Math.cos(rad(t.kr))).toFixed(1)} ${(tipY - 28 * Math.sin(rad(t.kr))).toFixed(1)} A 28 28 0 0 1 ${(tipX + 28 * Math.cos(rad(t.krp))).toFixed(1)} ${(tipY - 28 * Math.sin(rad(t.krp))).toFixed(1)}`;
+    const krMid = rad(t.kr / 2), krpMid = rad(t.krp / 2);
+    return `<svg viewBox="0 0 380 246">
+      <defs>
+        <marker id="${uid}-f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7 z" fill="var(--primary)"/></marker>
+        <pattern id="${uid}-wk" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--cad-cut)" stroke-opacity="0.22" stroke-width="1"/></pattern>
+      </defs>
+      <!-- Workpiece with depth-of-cut step -->
+      <path d="M 16 ${unY} L ${stepX.toFixed(1)} ${unY} L ${tipX} ${tipY} L 364 ${tipY} L 364 228 L 16 228 Z" fill="var(--cad-work)" stroke="var(--cad-line)" stroke-width="1.5"/>
+      <path d="M 16 ${unY} L ${stepX.toFixed(1)} ${unY} L ${tipX} ${tipY} L 364 ${tipY} L 364 228 L 16 228 Z" fill="url(#${uid}-wk)"/>
+      <!-- Feed extension reference line -->
+      <line x1="36" y1="${tipY}" x2="352" y2="${tipY}" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="6,3"/>
+      <!-- Depth of cut ap bracket -->
+      <line x1="48" y1="${unY}" x2="48" y2="${tipY}" stroke="var(--cad-muted)" stroke-width="1"/>
+      <line x1="42" y1="${unY}" x2="54" y2="${unY}" stroke="var(--cad-muted)" stroke-width="1"/>
+      <line x1="42" y1="${tipY}" x2="54" y2="${tipY}" stroke="var(--cad-muted)" stroke-width="1"/>
+      <text x="38" y="${(unY + tipY) / 2 + 4}" fill="var(--cad-muted)" font-size="10.5" font-weight="600" text-anchor="end">aₚ</text>
+      <!-- Tool body & shank -->
+      <polygon points="${tipX},${tipY} ${mX.toFixed(1)},${mY.toFixed(1)} 146,${shY1.toFixed(1)} 146,24 226,24 226,${shY2.toFixed(1)} ${sX.toFixed(1)},${sY.toFixed(1)}" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="1.9" stroke-linejoin="round"/>
+      <!-- Section lines O-O and O'-O' -->
+      <line x1="${oo1.x.toFixed(1)}" y1="${oo1.y.toFixed(1)}" x2="${oo2.x.toFixed(1)}" y2="${oo2.y.toFixed(1)}" stroke="var(--cad-line)" stroke-width="1.2" stroke-dasharray="7,2,1.5,2"/>
+      <line x1="${op1.x.toFixed(1)}" y1="${op1.y.toFixed(1)}" x2="${op2.x.toFixed(1)}" y2="${op2.y.toFixed(1)}" stroke="var(--cad-muted)" stroke-width="1.1" stroke-dasharray="7,2,1.5,2"/>
+      ${showLabels ? `<text x="${(oo2.x + 8).toFixed(1)}" y="${(oo2.y + 3).toFixed(1)}" fill="var(--cad-line)" font-size="10.2" font-weight="700">O</text><text x="${(oo1.x - 10).toFixed(1)}" y="${(oo1.y + 4).toFixed(1)}" fill="var(--cad-line)" font-size="10.2" font-weight="700">O</text><text x="${(op2.x + 5).toFixed(1)}" y="${(op2.y + 2).toFixed(1)}" fill="var(--cad-muted)" font-size="10" font-weight="700">O′</text>` : ''}
+      <!-- Main & secondary cutting edges -->
+      <line x1="${tipX}" y1="${tipY}" x2="${mX.toFixed(1)}" y2="${mY.toFixed(1)}" stroke="var(--cad-angle)" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="${tipX}" y1="${tipY}" x2="${sX.toFixed(1)}" y2="${sY.toFixed(1)}" stroke="var(--cad-cut)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="${tipX}" cy="${tipY}" r="3.4" fill="var(--cad-angle)"/>
+      <!-- Angle arcs -->
+      <path d="${arcKr}" fill="none" stroke="var(--cad-angle)" stroke-width="1.8"/>
+      <path d="${arcKrp}" fill="none" stroke="var(--cad-cut)" stroke-width="1.8"/>
+      <path d="${arcEps}" fill="none" stroke="var(--fg-soft)" stroke-width="1.4" stroke-dasharray="3,2"/>
+      ${lbl(tipX - 62 * Math.cos(krMid) - 8, tipY - 62 * Math.sin(krMid) - 4, `κᵣ=${t.kr}°`, 'var(--cad-angle)', 'end')}
+      ${lbl(tipX + 60 * Math.cos(krpMid) + 4, tipY - 60 * Math.sin(krpMid) - 6, `κᵣ′=${t.krp}°`, 'var(--cad-cut)', 'start', '11.4')}
+      ${lbl(tipX + 1, tipY - 35, `εᵣ=${eps}°`, 'var(--fg-soft)', 'middle', '10.6')}
+      <!-- Motion indicators -->
+      <line x1="296" y1="208" x2="226" y2="208" stroke="var(--primary)" stroke-width="2" marker-end="url(#${uid}-f)"/>
+      <text x="302" y="212" fill="var(--primary)" font-size="11" font-weight="700">进给 f</text>
+      <circle cx="88" cy="206" r="7" fill="var(--card)" stroke="var(--cad-line)" stroke-width="1.3"/>
+      <path d="M84 202 L92 210 M92 202 L84 210" stroke="var(--cad-line)" stroke-width="1.3"/>
+      <text x="100" y="210" fill="var(--cad-line)" font-size="10.5" font-weight="600">v꜀ (向里)</text>
+      ${showLabels ? `<text x="64" y="135" fill="var(--cad-muted)" font-size="10">待加工面</text><text x="358" y="191" fill="var(--cad-muted)" font-size="10" text-anchor="end">已加工面</text><text x="186" y="42" fill="var(--cad-tool-stroke)" font-size="10.5" font-weight="700" text-anchor="middle">前刀面 Aᵧ</text>` : ''}
+    </svg>`;
+  }
+
+  function makeToolSectionSvg(gammaDeg, alphaDeg, isSec, showLabels, uid) {
+    const rad = d => d * Math.PI / 180;
+    const g = Math.max(-20, Math.min(30, gammaDeg));
+    const a = Math.max(2, Math.min(18, alphaDeg));
+    const ox = 148, oy = 124, rightX = 298, botY = 206;
+    const rakeY = oy - (rightX - ox) * Math.tan(rad(g));
+    const flankX = ox + (botY - oy) * Math.tan(rad(a));
+    const gTxt = `${gammaDeg > 0.05 ? '+' : ''}${Math.abs(gammaDeg) < 0.05 ? '0' : (Number.isInteger(gammaDeg) ? gammaDeg : gammaDeg.toFixed(1))}°`;
+    const gName = isSec ? 'γ₀′' : 'γ₀';
+    const aName = isSec ? 'α₀′' : 'α₀';
+    const bName = isSec ? 'β₀′' : 'β₀';
+    const pRName = 'Pᵣ';
+    const pSName = isSec ? 'Pₛ′' : 'Pₛ';
+    const beta = 90 - gammaDeg - alphaDeg;
+    const bTxt = Number.isInteger(beta) ? beta : beta.toFixed(1);
+    const lbl = (x, y, txt, col = 'var(--cad-angle)', anc = 'middle', sz = '11.8') =>
+      showLabels ? `<text x="${x}" y="${y}" fill="${col}" font-size="${sz}" font-weight="700" text-anchor="${anc}">${txt}</text>`
+      : `<text x="${x}" y="${y}" fill="var(--muted)" font-size="11.5" font-weight="700" text-anchor="${anc}">?</text>`;
+    const rG = 62, rA = 62, rB = 34;
+    const gx = ox + rG * Math.cos(rad(g)), gy = oy - rG * Math.sin(rad(g));
+    const ax = ox + rA * Math.sin(rad(a)), ay = oy + rA * Math.cos(rad(a));
+    const bx1 = ox + rB * Math.cos(rad(g)), by1 = oy - rB * Math.sin(rad(g));
+    const bx2 = ox + rB * Math.sin(rad(a)), by2 = oy + rB * Math.cos(rad(a));
+    const gMid = rad(g / 2);
+    const gLblX = g < -0.05 ? ox + rG + 14 : ox + (rG + 14) * Math.cos(gMid) + 2;
+    const gLblY = g < -0.05 ? oy - 14 : (g <= 0.05 ? oy - 12 : oy - (rG + 14) * Math.sin(gMid) - 2);
+    const gLeader = g < -0.05 && showLabels ? `<line x1="${(ox + rG * Math.cos(gMid)).toFixed(1)}" y1="${(oy - rG * Math.sin(gMid)).toFixed(1)}" x2="${gLblX - 2}" y2="${gLblY + 3}" stroke="var(--cad-angle)" stroke-width="0.9" opacity="0.75"/>` : '';
+    const aLblX = ox + Math.max(24, rA * Math.sin(rad(a / 2)) + 16);
+    const aLblY = oy + rA + 15;
+    const signTxt = gammaDeg > 0.05 ? `Pᵣ 在实体外 ⇒ +${gName}` : (gammaDeg < -0.05 ? `Pᵣ 在实体内 ⇒ −${gName}` : `前刀面 ⊂ Pᵣ ⇒ ${gName}=0°`);
+    const gArc = Math.abs(g) >= 0.4 ? `<path d="M ${ox + rG} ${oy} A ${rG} ${rG} 0 0 ${g >= 0 ? 0 : 1} ${gx.toFixed(1)} ${gy.toFixed(1)}" fill="none" stroke="var(--cad-angle)" stroke-width="2"/>` : `<line x1="${ox + rG - 4}" y1="${oy}" x2="${ox + rG + 4}" y2="${oy}" stroke="var(--cad-angle)" stroke-width="2.2"/>`;
+    return `<svg viewBox="0 0 380 246">
+      <defs>
+        <marker id="${uid}-v" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7 z" fill="var(--cad-line)"/></marker>
+        <pattern id="${uid}-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--cad-tool-stroke)" stroke-opacity="0.34" stroke-width="1.2"/></pattern>
+      </defs>
+      <!-- Workpiece cut surface reference (left side) -->
+      <rect x="44" y="124" width="104" height="92" fill="var(--cad-work)" opacity="0.52"/>
+      <line x1="148" y1="124" x2="148" y2="216" stroke="var(--cad-line)" stroke-width="1.4"/>
+      <rect x="44" y="34" width="76" height="90" fill="var(--cad-work)" opacity="0.28" stroke="var(--border-strong)" stroke-dasharray="3,2"/>
+      <!-- Reference planes Pr & Ps -->
+      <line x1="22" y1="${oy}" x2="352" y2="${oy}" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="8,2.5,1.5,2.5"/>
+      <line x1="${ox}" y1="22" x2="${ox}" y2="226" stroke="var(--cad-cut)" stroke-width="1.4" stroke-dasharray="8,2.5,1.5,2.5"/>
+      <!-- Clean 4-point hatched tool section -->
+      <polygon points="${ox},${oy} ${rightX},${rakeY.toFixed(1)} ${rightX},${botY} ${flankX.toFixed(1)},${botY}" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="${ox},${oy} ${rightX},${rakeY.toFixed(1)} ${rightX},${botY} ${flankX.toFixed(1)},${botY}" fill="url(#${uid}-h)"/>
+      <!-- Cutting velocity arrow -->
+      <line x1="94" y1="54" x2="94" y2="108" stroke="var(--cad-line)" stroke-width="2" marker-end="url(#${uid}-v)"/>
+      <text x="84" y="84" fill="var(--cad-line)" font-size="11.5" font-weight="700" text-anchor="end">v꜀</text>
+      <!-- Angle arcs -->
+      ${gArc}
+      <path d="M ${ox} ${oy + rA} A ${rA} ${rA} 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="var(--cad-cut)" stroke-width="2"/>
+      <path d="M ${bx1.toFixed(1)} ${by1.toFixed(1)} A ${rB} ${rB} 0 0 1 ${bx2.toFixed(1)} ${by2.toFixed(1)}" fill="none" stroke="var(--fg-soft)" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <circle cx="${ox}" cy="${oy}" r="3.4" fill="var(--cad-angle)"/>
+      <!-- Labels -->
+      ${lbl(352, oy - 7, pRName, 'var(--primary)', 'end')}
+      ${lbl(ox - 8, 34, pSName, 'var(--cad-cut)', 'end')}
+      ${lbl(gLblX, gLblY, `${gName}=${gTxt}`, 'var(--cad-angle)', 'start')}
+      ${gLeader}
+      ${lbl(aLblX, aLblY, `${aName}=${a}°`, 'var(--cad-cut)', 'start')}
+      <line x1="${ox + rA * Math.sin(rad(a / 2))}" y1="${oy + rA * Math.cos(rad(a / 2))}" x2="${aLblX - 2}" y2="${aLblY - 4}" stroke="var(--cad-cut)" stroke-width="0.9" opacity="0.7"/>
+      ${lbl(ox + 44, oy + 26, `${bName}=${bTxt}°`, 'var(--fg-soft)', 'start', '10.8')}
+      ${showLabels ? `<rect x="16" y="218" width="212" height="20" rx="5" fill="${gammaDeg < -0.05 ? 'var(--warn-soft)' : 'var(--primary-soft)'}" stroke="${gammaDeg < -0.05 ? 'var(--warn-border)' : 'var(--primary-border)'}" stroke-width="0.9"/><text x="24" y="232" fill="${gammaDeg < -0.05 ? 'var(--warn)' : 'var(--primary)'}" font-size="10.2" font-weight="700">${signTxt}</text><text x="364" y="232" fill="var(--cad-muted)" font-size="10" text-anchor="end">${isSec ? '副正交剖面 O′—O′' : '正交剖面 O—O'}</text>` : ''}
+    </svg>`;
+  }
+
+  function makeToolSvgPs(t, showLabels, uid) {
+    const rad = d => d * Math.PI / 180;
+    const tipX = 278, tipY = 114, L = 156;
+    const bX = tipX - L * Math.cos(rad(t.ls));
+    const bY = tipY + L * Math.sin(rad(t.ls));
+    const r = 84;
+    const endX = tipX - r * Math.cos(rad(t.ls)), endY = tipY + r * Math.sin(rad(t.ls));
+    const lbl = (x, y, txt, col = 'var(--cad-angle)', anc = 'middle', sz = '12') =>
+      showLabels ? `<text x="${x}" y="${y}" fill="${col}" font-size="${sz}" font-weight="700" text-anchor="${anc}">${txt}</text>`
+      : `<text x="${x}" y="${y}" fill="var(--muted)" font-size="11.5" font-weight="700" text-anchor="${anc}">?</text>`;
+    const sweepLs = t.ls >= 0 ? 0 : 1;
+    const lsArc = Math.abs(t.ls) >= 0.4 ? `<path d="M ${tipX - r} ${tipY} A ${r} ${r} 0 0 ${sweepLs} ${endX.toFixed(1)} ${endY.toFixed(1)}" fill="none" stroke="var(--cad-angle)" stroke-width="2.1"/>` : '';
+    const lsTxt = `${t.ls > 0 ? '+' : ''}${t.ls}°`;
+    const chipDir = t.ls > 0 ? '正刃倾（+λₛ）：刀尖最高，切屑流向待加工面（精车护面）' : (t.ls < 0 ? '负刃倾（−λₛ）：刀尖最低，切屑流向已加工面（粗车抗冲击）' : 'λₛ = 0°：主切削刃平行基面，切屑垂直主刃排出');
+    const lblY = t.ls >= 0 ? tipY + 26 : tipY - 18;
+    return `<svg viewBox="0 0 380 246">
+      <defs>
+        <marker id="${uid}-v" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7 z" fill="var(--cad-line)"/></marker>
+        <pattern id="${uid}-h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--cad-tool-stroke)" stroke-opacity="0.22" stroke-width="1"/></pattern>
+      </defs>
+      <!-- Base plane Pr passing through tool tip -->
+      <line x1="18" y1="${tipY}" x2="360" y2="${tipY}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="8,2.5,1.5,2.5"/>
+      <!-- Tool flank body -->
+      <polygon points="${bX.toFixed(1)},${bY.toFixed(1)} ${tipX},${tipY} ${tipX},188 ${bX.toFixed(1)},188" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="1.9" stroke-linejoin="round"/>
+      <polygon points="${bX.toFixed(1)},${bY.toFixed(1)} ${tipX},${tipY} ${tipX},188 ${bX.toFixed(1)},188" fill="url(#${uid}-h)"/>
+      <!-- Main cutting edge -->
+      <line x1="${bX.toFixed(1)}" y1="${bY.toFixed(1)}" x2="${tipX}" y2="${tipY}" stroke="var(--cad-angle)" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="${tipX}" cy="${tipY}" r="4.5" fill="var(--cad-angle)"/>
+      <!-- Vertical cutting speed vc arrow -->
+      <line x1="322" y1="54" x2="322" y2="112" stroke="var(--cad-line)" stroke-width="2" marker-end="url(#${uid}-v)"/>
+      <text x="332" y="88" fill="var(--cad-line)" font-size="11.5" font-weight="700">v꜀</text>
+      <!-- lambda_s arc -->
+      ${lsArc}
+      ${lbl(20, tipY - 10, 'Pᵣ（过刀尖）', 'var(--primary)', 'start', '11')}
+      ${lbl(tipX + 6, tipY - 10, '刀尖', 'var(--cad-angle)', 'start', '10.5')}
+      ${lbl(tipX - 96, lblY, `λₛ=${lsTxt}`, 'var(--cad-angle)', 'end')}
+      <!-- Bottom rule banner -->
+      ${showLabels ? `<rect x="18" y="206" width="344" height="26" rx="6" fill="${t.ls < 0 ? 'var(--warn-soft)' : 'var(--primary-soft)'}" stroke="${t.ls < 0 ? 'var(--warn-border)' : 'var(--primary-border)'}" stroke-width="0.9"/><text x="190" y="223" fill="${t.ls < 0 ? 'var(--warn)' : 'var(--primary)'}" font-size="11" font-weight="700" text-anchor="middle">${chipDir}</text>` : `<text x="190" y="223" fill="var(--muted)" font-size="11" text-anchor="middle">提示：判断刀尖在主切削刃上是最高点还是最低点</text>`}
+    </svg>`;
+  }
+
+  function toolSvgsHtml(t, showLabels, prefix) {
+    const d = toolDerived(t);
+    return `<div class="bp-panel">
+        <div class="bp-panel-head"><strong>① 基面 Pᵣ（俯视图）</strong><span>κᵣ / κᵣ′ / εᵣ + O—O</span></div>
+        ${makeToolSvgPr(t, showLabels, prefix + 'Pr')}
+      </div>
+      <div class="bp-panel">
+        <div class="bp-panel-head"><strong>② 正交平面 Pₒ（O—O 主剖面）</strong><span>γ₀ / α₀ / β₀</span></div>
+        ${makeToolSectionSvg(t.go, t.ao, false, showLabels, prefix + 'Po')}
+      </div>
+      <div class="bp-panel">
+        <div class="bp-panel-head"><strong>③ 切削平面 Pₛ（主刃法向视图）</strong><span>刃倾角 λₛ</span></div>
+        ${makeToolSvgPs(t, showLabels, prefix + 'Ps')}
+      </div>
+      <div class="bp-panel">
+        <div class="bp-panel-head"><strong>④ 副正交平面 Pₒ′（O′—O′ 副剖面）</strong><span>α₀′ / 联动 γ₀′=${d.gop >= 0 ? '+' : ''}${d.gop.toFixed(1)}°</span></div>
+        ${makeToolSectionSvg(Number(d.gop.toFixed(1)), t.aop, true, showLabels, prefix + 'Pop')}
+      </div>`;
+  }
+
+  function renderToolDrill() {
+    const grid = $('#tool-drill-grid');
+    if (!grid) return;
+    let okN = 0;
+    grid.innerHTML = TOOL_SIGN_DRILL.map((item, idx) => {
+      const picked = ui.drillAns[item.id];
+      const answered = picked !== undefined;
+      const isOk = answered && picked === item.ans;
+      if (isOk) okN++;
+      return `<div class="sign-drill-card ${answered ? (isOk ? 'ok' : 'err') : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+          <strong class="small" style="line-height:1.5;">${idx + 1}. ${esc(item.q)}</strong>
+          ${answered ? `<span class="badge ${isOk ? 'badge-ok' : 'badge-err'}">${isOk ? '正确' : '再记'}</span>` : ''}
+        </div>
+        <div class="sign-drill-opts">${item.opts.map((opt, j) => {
+          let cls = 'btn btn-sm ';
+          if (!answered) cls += 'btn-surface';
+          else if (j === item.ans) cls += 'btn-ok';
+          else if (j === picked) cls += 'btn-danger';
+          else cls += 'btn-ghost';
+          return `<button type="button" class="${cls}" data-drill="${item.id}:${j}" ${answered ? 'disabled' : ''}>${esc(opt)}</button>`;
+        }).join('')}</div>
+        ${answered ? `<div class="xs" style="color:var(--fg-soft);line-height:1.55;">${esc(item.exp)}</div>` : ''}
+      </div>`;
+    }).join('');
+    $('#tool-drill-score').textContent = `${okN} / ${TOOL_SIGN_DRILL.length}`;
+    $$('[data-drill]', grid).forEach(b => b.onclick = () => {
+      const [id, j] = b.dataset.drill.split(':');
+      ui.drillAns[id] = Number(j);
+      renderToolDrill();
+    });
+  }
+
   function renderToolLab() {
-    const t = ui.tool, rad = d => d * Math.PI / 180;
-    const beta = 90 - t.go - t.ao, eps = 180 - t.kr - t.krp;
+    $$('#tool-mode-tabs .seg-tab').forEach(b => b.classList.toggle('active', b.dataset.tmode === ui.toolMode));
+    const isDrill = ui.toolMode === 'drill';
+    $('#tool-explore-pane').classList.toggle('hidden', isDrill);
+    $('#tool-drill-pane').classList.toggle('hidden', !isDrill);
+    if (isDrill) { renderToolDrill(); return; }
+
+    const t = ui.tool;
+    const showLbl = ui.toolMode === 'explore';
+    t.showLabels = showLbl;
+    const presetRow = $('#tool-preset-row');
+    presetRow.innerHTML = `<span class="preset-label">经典刀型预设：</span>` + TOOL_PRESETS.map(p => {
+      const match = p.go === t.go && p.ao === t.ao && p.kr === t.kr && p.krp === t.krp && p.ls === t.ls && p.aop === t.aop;
+      return `<button type="button" class="chip ${match ? 'active' : ''}" data-tpreset="${p.id}">${esc(p.label)}</button>`;
+    }).join('');
+    $$('[data-tpreset]', presetRow).forEach(b => b.onclick = () => {
+      const p = TOOL_PRESETS.find(x => x.id === b.dataset.tpreset);
+      if (!p) return;
+      Object.assign(ui.tool, { go: p.go, ao: p.ao, kr: p.kr, krp: p.krp, ls: p.ls, aop: p.aop });
+      $('#sl-go').value = p.go; $('#sl-ao').value = p.ao; $('#sl-kr').value = p.kr;
+      $('#sl-krp').value = p.krp; $('#sl-ls').value = p.ls; $('#sl-aop').value = p.aop;
+      renderToolLab();
+    });
+
+    const d = toolDerived(t);
     $('#val-go').textContent = `${t.go >= 0 ? '+' : ''}${t.go}°`;
     $('#val-ao').textContent = `${t.ao}°`;
     $('#val-kr').textContent = `${t.kr}°`;
     $('#val-krp').textContent = `${t.krp}°`;
     $('#val-ls').textContent = `${t.ls >= 0 ? '+' : ''}${t.ls}°`;
-    $('#tool-derived').innerHTML = `<span class="badge badge-primary">楔角 β₀ = ${beta}°</span><span class="badge badge-teal">刀尖角 εᵣ = ${eps}°</span><span class="badge ${t.ls < 0 ? 'badge-warn' : 'badge-ok'}">${t.ls === 0 ? 'λₛ=0° 垂直主刃排屑' : (t.ls < 0 ? '负刃倾：排向待加工面' : '正刃倾：排向已加工面')}</span>`;
-    const lbl = (x, y, txt, col = 'var(--cad-angle)', anc = 'middle') => t.showLabels ? `<text x="${x}" y="${y}" fill="${col}" font-size="12.5" font-weight="700" text-anchor="${anc}">${txt}</text>` : '';
+    $('#val-aop').textContent = `${t.aop}°`;
+    $('#tool-derived').innerHTML = `
+      <span class="badge badge-primary tabular">主楔角 β₀ = ${d.beta}°</span>
+      <span class="badge badge-teal tabular">刀尖角 εᵣ = ${d.eps}°</span>
+      <span class="badge badge-neutral tabular">副楔角 β₀′ = ${d.betap.toFixed(1)}°</span>
+      <span class="badge ${t.ls < 0 ? 'badge-warn' : 'badge-ok'}">${t.ls === 0 ? 'λₛ=0° 垂直主刃排屑' : (t.ls < 0 ? '−λₛ：护刀尖，屑流向已加工面' : '+λₛ：屑流向待加工面，护已加工面')}</span>
+    `;
+    $('#tool-lab-svgs').innerHTML = toolSvgsHtml(t, showLbl, 'tl');
 
-    const tipX = 148, tipY = 132, L = 86;
-    const mX = tipX - L * Math.cos(rad(t.kr)), mY = tipY - L * Math.sin(rad(t.kr));
-    const sX = tipX + 76 * Math.cos(rad(t.krp)), sY = tipY - 76 * Math.sin(rad(t.krp));
-    const svgPr = `<svg viewBox="0 0 290 205"><text x="12" y="18" fill="var(--cad-muted)" font-size="11" font-weight="700">① 基面 Pᵣ（俯视）</text><rect x="10" y="132" width="270" height="44" fill="var(--cad-work)" stroke="var(--cad-line)"/><line x1="10" y1="132" x2="280" y2="132" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5,3"/><text x="16" y="157" fill="var(--cad-muted)" font-size="10.5">进给 f ←</text><path d="M 248 162 L 195 162 M 203 157 L 195 162 L 203 167" stroke="var(--primary)" stroke-width="2" fill="none"/><polygon points="${tipX},${tipY} ${mX},${mY} ${mX + 35},24 ${sX + 20},24 ${sX},${sY}" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="2"/><line x1="${tipX}" y1="${tipY}" x2="${mX}" y2="${mY}" stroke="var(--cad-angle)" stroke-width="3"/><line x1="${tipX}" y1="${tipY}" x2="${sX}" y2="${sY}" stroke="var(--cad-cut)" stroke-width="2.5"/><path d="M ${tipX - 38} ${tipY} A 38 38 0 0 1 ${tipX - 38 * Math.cos(rad(t.kr))} ${tipY - 38 * Math.sin(rad(t.kr))}" fill="none" stroke="var(--cad-angle)" stroke-width="1.8"/><path d="M ${tipX + 42} ${tipY} A 42 42 0 0 0 ${tipX + 42 * Math.cos(rad(t.krp))} ${tipY - 42 * Math.sin(rad(t.krp))}" fill="none" stroke="var(--cad-cut)" stroke-width="1.8"/>${lbl(tipX - 50, tipY - 12, `κᵣ ${t.kr}°`, 'var(--cad-angle)', 'end')}${lbl(tipX + 52, tipY - 8, `κᵣ′ ${t.krp}°`, 'var(--cad-cut)', 'start')}${lbl(tipX + 3, tipY - 46, `εᵣ ${eps}°`, 'var(--fg-soft)')}</svg>`;
-
-    const ox = 148, oy = 124;
-    const rR = { x: ox + 82 * Math.cos(rad(t.go)), y: oy - 82 * Math.sin(rad(t.go)) };
-    const fE = { x: ox + 80 * Math.sin(rad(t.ao)), y: oy + 80 * Math.cos(rad(t.ao)) };
-    const svgPo = `<svg viewBox="0 0 296 205"><text x="12" y="18" fill="var(--cad-muted)" font-size="11" font-weight="700">② 正交平面 Pₒ（主剖面）</text><line x1="20" y1="${oy}" x2="288" y2="${oy}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6,3"/><line x1="${ox}" y1="28" x2="${ox}" y2="195" stroke="var(--cad-cut)" stroke-width="1.5" stroke-dasharray="6,3"/><polygon points="${ox},${oy} ${rR.x},${rR.y} 252,46 252,186 ${fE.x},${fE.y}" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="2"/><path d="M ${ox - 78} 60 L ${ox - 78} 106 M ${ox - 83} 98 L ${ox - 78} 106 L ${ox - 73} 98" stroke="var(--cad-line)" stroke-width="2" fill="none"/><text x="${ox - 86}" y="86" font-size="11" fill="var(--cad-line)" text-anchor="end">v꜀</text><path d="M ${ox + 44} ${oy} A 44 44 0 0 ${t.go >= 0 ? 0 : 1} ${ox + 44 * Math.cos(rad(t.go))} ${oy - 44 * Math.sin(rad(t.go))}" fill="none" stroke="var(--cad-angle)" stroke-width="2"/><path d="M ${ox} ${oy + 48} A 48 48 0 0 0 ${ox + 48 * Math.sin(rad(t.ao))} ${oy + 48 * Math.cos(rad(t.ao))}" fill="none" stroke="var(--cad-cut)" stroke-width="2"/>${lbl(288, oy - 7, 'Pᵣ', 'var(--primary)', 'end')}${lbl(ox - 8, 38, 'Pₛ', 'var(--cad-cut)', 'end')}${lbl(ox - 10, oy - (t.go >= 0 ? 16 : -22), `γ₀ ${t.go >= 0 ? '+' : ''}${t.go}°`, 'var(--cad-angle)', 'end')}${lbl(ox + 28, oy + 68, `α₀ ${t.ao}°`, 'var(--cad-cut)', 'start')}${lbl(ox + 68, oy + 20, `β₀ ${beta}°`, 'var(--fg-soft)', 'start')}</svg>`;
-
-    const px = 145, py = 110, dx = 85 * Math.cos(rad(t.ls)), dy = -85 * Math.sin(rad(t.ls));
-    const svgPs = `<svg viewBox="0 0 290 205"><text x="12" y="18" fill="var(--cad-muted)" font-size="11" font-weight="700">③ 切削平面 Pₛ（刃倾角）</text><line x1="24" y1="${py}" x2="266" y2="${py}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6,3"/><polygon points="${px - dx},${py - dy} ${px + dx},${py + dy} ${px + dx},${py + dy + 52} ${px - dx},${py - dy + 52}" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="2"/><line x1="${px - dx}" y1="${py - dy}" x2="${px + dx}" y2="${py + dy}" stroke="var(--cad-angle)" stroke-width="3.2"/><circle cx="${px + dx}" cy="${py + dy}" r="4" fill="var(--cad-angle)"/><path d="M ${px + dx - 52} ${py + dy} A 52 52 0 0 ${t.ls >= 0 ? 1 : 0} ${px + dx - 52 * Math.cos(rad(t.ls))} ${py + dy + 52 * Math.sin(rad(t.ls))}" fill="none" stroke="var(--cad-angle)" stroke-width="1.8"/>${lbl(28, py - 8, 'Pᵣ 基面', 'var(--primary)', 'start')}${lbl(px - 22, py - 24, `λₛ=${t.ls >= 0 ? '+' : ''}${t.ls}°`, 'var(--cad-angle)')}<text x="145" y="188" font-size="10.8" fill="var(--cad-muted)" text-anchor="middle">${t.ls > 0 ? '正刃倾：刀尖最高（精车）' : (t.ls < 0 ? '负刃倾：刀尖最低（粗车抗冲）' : 'λₛ = 0°：主刃平行基面')}</text></svg>`;
-
-    $('#tool-lab-svgs').innerHTML = svgPr + svgPo + svgPs;
-    $('#btn-tool-labels').textContent = t.showLabels ? '隐藏角度标注' : '显示角度标注';
-
+    // Keep indices 0..5 identical to preserve any saved cloud drawChecks!
     const items = [
       '画出基面 Pᵣ（⊥ v꜀）与切削平面 Pₛ（过主切削刃，⊥ Pᵣ）',
       '画出正交平面 Pₒ（同时 ⊥ Pᵣ 与 Pₛ）并标剖视箭头',
@@ -2569,8 +3089,122 @@ const FLASHCARDS = [
       '切削平面 Pₛ 标出 λₛ（主切削刃与 Pᵣ）及正负含义',
       '写齐名称与测量平面（补注副后角 α₀′ 在副正交平面 Pₒ′ 内）'
     ];
+    const doneN = items.filter((_, i) => !!state.drawChecks[i]).length;
+    $('#draw-chk-count').textContent = `${doneN}/${items.length}`;
     $('#draw-checklist').innerHTML = items.map((x, i) => `<label><input type="checkbox" data-dchk="${i}" ${state.drawChecks[i] ? 'checked' : ''}/><span>${esc(x)}</span></label>`).join('');
-    $$('[data-dchk]').forEach(el => el.onchange = () => { state.drawChecks[el.dataset.dchk] = el.checked; saveState(); });
+    $$('[data-dchk]').forEach(el => el.onchange = () => {
+      state.drawChecks[el.dataset.dchk] = el.checked;
+      saveState();
+      $('#draw-chk-count').textContent = `${items.filter((_, i) => !!state.drawChecks[i]).length}/${items.length}`;
+    });
+  }
+
+  // ==================== CALCULATION WORKBENCH SVGs ====================
+  function makeVblockLiveSvg(td, alpha, ref, djw, djb, uid) {
+    const rad = d => d * Math.PI / 180;
+    const theta = rad(alpha / 2);
+    const vx = 186, vy = 206;
+    const Rmax = Math.min(54, 102 * Math.sin(theta));
+    const Rmin = Rmax * 0.72;
+    const ycMax = Rmax / Math.sin(theta);
+    const ycMin = Rmin / Math.sin(theta);
+    const cy1 = vy - ycMax, cy2 = vy - ycMin;
+    const flLen = Math.min(180, Math.max(92, Rmax / Math.tan(theta) + 22));
+    const fx = flLen * Math.sin(theta), fy = flLen * Math.cos(theta);
+    const m1 = cy1 - Rmax, m2 = cy2 - Rmin;
+    const n1 = cy1 + Rmax, n2 = cy2 + Rmin;
+    const hlTop = ref === 'top', hlCen = ref === 'center', hlBot = ref === 'bottom';
+    return `<svg viewBox="0 0 380 232">
+      <defs>
+        <marker id="${uid}-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L7 4 L0 7 z" fill="var(--cad-angle)"/></marker>
+        <marker id="${uid}-p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L7 4 L0 7 z" fill="var(--primary)"/></marker>
+      </defs>
+      <!-- V-block body -->
+      <polygon points="${(vx - fx).toFixed(1)},${(vy - fy).toFixed(1)} ${vx},${vy} ${(vx + fx).toFixed(1)},${(vy - fy).toFixed(1)} ${(vx + fx).toFixed(1)},222 ${(vx - fx).toFixed(1)},222" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Alpha angle arc -->
+      <path d="M ${(vx - 26 * Math.sin(theta)).toFixed(1)} ${(vy - 26 * Math.cos(theta)).toFixed(1)} A 26 26 0 0 1 ${(vx + 26 * Math.sin(theta)).toFixed(1)} ${(vy - 26 * Math.cos(theta)).toFixed(1)}" fill="none" stroke="var(--cad-tool-stroke)" stroke-width="1.3"/>
+      <text x="${vx}" y="${vy - 30}" fill="var(--cad-tool-stroke)" font-size="10.5" font-weight="700" text-anchor="middle">α=${alpha}°</text>
+      <!-- Center vertical axis -->
+      <line x1="${vx}" y1="18" x2="${vx}" y2="224" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="5,3"/>
+      <!-- Max circle (solid) & Min circle (dashed) both tangent to V-flanks -->
+      <circle cx="${vx}" cy="${cy1.toFixed(1)}" r="${Rmax.toFixed(1)}" fill="var(--cad-work)" fill-opacity="0.58" stroke="var(--cad-line)" stroke-width="1.8"/>
+      <circle cx="${vx}" cy="${cy2.toFixed(1)}" r="${Rmin.toFixed(1)}" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-dasharray="5,3"/>
+      <!-- Centers O' and O'' -->
+      <circle cx="${vx}" cy="${cy1.toFixed(1)}" r="2.8" fill="var(--cad-line)"/>
+      <circle cx="${vx}" cy="${cy2.toFixed(1)}" r="2.8" fill="var(--primary)"/>
+      <!-- M (top), O (center), N (bottom) guide lines -->
+      <line x1="${vx}" y1="${m1.toFixed(1)}" x2="274" y2="${m1.toFixed(1)}" stroke="${hlTop ? 'var(--cad-angle)' : 'var(--border-strong)'}" stroke-width="${hlTop ? 1.5 : 0.9}" stroke-dasharray="3,2"/>
+      <line x1="${vx}" y1="${m2.toFixed(1)}" x2="274" y2="${m2.toFixed(1)}" stroke="${hlTop ? 'var(--cad-angle)' : 'var(--border-strong)'}" stroke-width="${hlTop ? 1.5 : 0.9}" stroke-dasharray="3,2"/>
+      <line x1="${vx}" y1="${cy1.toFixed(1)}" x2="274" y2="${cy1.toFixed(1)}" stroke="${hlCen ? 'var(--primary)' : 'var(--border-strong)'}" stroke-width="${hlCen ? 1.5 : 0.9}" stroke-dasharray="3,2"/>
+      <line x1="${vx}" y1="${cy2.toFixed(1)}" x2="274" y2="${cy2.toFixed(1)}" stroke="${hlCen ? 'var(--primary)' : 'var(--border-strong)'}" stroke-width="${hlCen ? 1.5 : 0.9}" stroke-dasharray="3,2"/>
+      <line x1="${vx}" y1="${n1.toFixed(1)}" x2="274" y2="${n1.toFixed(1)}" stroke="${hlBot ? 'var(--ok)' : 'var(--border-strong)'}" stroke-width="${hlBot ? 1.5 : 0.9}" stroke-dasharray="3,2"/>
+      <line x1="${vx}" y1="${n2.toFixed(1)}" x2="274" y2="${n2.toFixed(1)}" stroke="${hlBot ? 'var(--ok)' : 'var(--border-strong)'}" stroke-width="${hlBot ? 1.5 : 0.9}" stroke-dasharray="3,2"/>
+      <!-- Right-side displacement callouts -->
+      <line x1="274" y1="${m1.toFixed(1)}" x2="274" y2="${m2.toFixed(1)}" stroke="${hlTop ? 'var(--cad-angle)' : 'var(--cad-muted)'}" stroke-width="${hlTop ? 2.4 : 1.3}"/>
+      <text x="280" y="${((m1 + m2) / 2 + 4).toFixed(1)}" fill="${hlTop ? 'var(--cad-angle)' : 'var(--fg-soft)'}" font-size="10.2" font-weight="700">L₂(M): Δⱼᵥ+T/2</text>
+      <line x1="274" y1="${cy1.toFixed(1)}" x2="274" y2="${cy2.toFixed(1)}" stroke="${hlCen ? 'var(--primary)' : 'var(--cad-muted)'}" stroke-width="${hlCen ? 2.4 : 1.3}"/>
+      <text x="280" y="${((cy1 + cy2) / 2 + 4).toFixed(1)}" fill="${hlCen ? 'var(--primary)' : 'var(--fg-soft)'}" font-size="10.2" font-weight="700">L₁(O): Δⱼᵥ</text>
+      <line x1="274" y1="${n1.toFixed(1)}" x2="274" y2="${n2.toFixed(1)}" stroke="${hlBot ? 'var(--ok)' : 'var(--cad-muted)'}" stroke-width="${hlBot ? 2.4 : 1.3}"/>
+      <text x="280" y="${((n1 + n2) / 2 + 4).toFixed(1)}" fill="${hlBot ? 'var(--ok)' : 'var(--fg-soft)'}" font-size="10.2" font-weight="700">L₃(N): Δⱼᵥ−T/2</text>
+      <!-- Left legend -->
+      <text x="10" y="19" fill="var(--cad-line)" font-size="10.2" font-weight="700">— d_max 圆（高）</text>
+      <text x="10" y="34" fill="var(--primary)" font-size="10.2" font-weight="700">┄ d_min 圆（下沉）</text>
+      <text x="10" y="52" fill="var(--cad-muted)" font-size="9.8">Δⱼᵥ = ${fmt(djw, 5)} mm</text>
+      <text x="10" y="66" fill="var(--cad-muted)" font-size="9.8">Δⱼᵦ = ${fmt(djb, 5)} mm</text>
+      <text x="10" y="81" fill="var(--muted)" font-size="9.1">半径差放大示意</text>
+    </svg>`;
+  }
+
+  function makeMandrelLiveSvg(tD, td2, xmin, djb, uid) {
+    const xmax = tD + td2 + xmin;
+    const single = (tD + td2) / 2;
+    return `<svg viewBox="0 0 380 208">
+      <!-- Outer Hole D & shifted Pin d (exaggerated clearance) -->
+      <circle cx="106" cy="100" r="64" fill="var(--cad-work)" stroke="var(--cad-line)" stroke-width="1.9"/>
+      <circle cx="106" cy="116" r="48" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="1.8"/>
+      <circle cx="106" cy="100" r="3" fill="var(--cad-line)"/>
+      <circle cx="106" cy="116" r="3" fill="var(--cad-angle)"/>
+      <line x1="106" y1="36" x2="106" y2="164" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="42" y1="100" x2="170" y2="100" stroke="var(--cad-muted)" stroke-width="0.9" stroke-dasharray="4,3"/>
+      <text x="106" y="24" fill="var(--fg)" font-size="11" font-weight="700" text-anchor="middle">孔 D / 心轴 d（示意放大间隙）</text>
+      <text x="106" y="182" fill="var(--cad-angle)" font-size="10.2" font-weight="700" text-anchor="middle">最大偏心 e_max = X_max / 2</text>
+      <!-- Right side comparison -->
+      <rect x="192" y="28" width="174" height="72" rx="7" fill="var(--primary-soft)" stroke="var(--primary-border)"/>
+      <text x="202" y="47" fill="var(--primary)" font-size="11" font-weight="700">① 任意方向变动（全间隙）</text>
+      <text x="202" y="66" fill="var(--fg)" font-size="10.5">Δⱼᵥ = X_max = ${fmt(xmax, 4)} mm</text>
+      <text x="202" y="84" fill="var(--fg-soft)" font-size="10.2">总 Δ_dw = ${fmt(djb + xmax, 4)} mm</text>
+      <rect x="192" y="114" width="174" height="72" rx="7" fill="var(--ok-soft)" stroke="var(--ok-border)"/>
+      <text x="202" y="133" fill="var(--ok)" font-size="11" font-weight="700">② 单侧贴紧（靠下母线）</text>
+      <text x="202" y="152" fill="var(--fg)" font-size="10.5">Δⱼᵥ = (T_D+T_d)/2 = ${fmt(single, 4)} mm</text>
+      <text x="202" y="170" fill="var(--fg-soft)" font-size="10.2">总 Δ_dw = ${fmt(djb + single, 4)} mm</text>
+    </svg>`;
+  }
+
+  function makeDrumSvg(y, y0, steady, uid) {
+    const dy = Math.max(0, y - y0);
+    const yEff = steady ? y / 8 : y;
+    const bulge = Math.min(26, Math.max(6, dy * 380));
+    const b = steady ? Math.max(3, bulge / 4) : bulge;
+    const dYtop = 82, dYbot = 122;
+    return `<svg viewBox="0 0 380 184">
+      <!-- Dead & live centers -->
+      <polygon points="18,86 54,102 18,118" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="1.6"/>
+      <polygon points="362,86 326,102 362,118" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="1.6"/>
+      <!-- Ideal cylinder (dashed) -->
+      <rect x="54" y="${dYtop}" width="272" height="${dYbot - dYtop}" fill="none" stroke="var(--cad-muted)" stroke-width="1.1" stroke-dasharray="5,3"/>
+      <!-- Actual barrel shape (鼓形) -->
+      <path d="M 54 ${dYtop} Q 190 ${(dYtop - b).toFixed(1)} 326 ${dYtop} L 326 ${dYbot} Q 190 ${(dYbot + b).toFixed(1)} 54 ${dYbot} Z" fill="var(--cad-work)" stroke="var(--cad-line)" stroke-width="1.8"/>
+      <!-- Centerline -->
+      <line x1="12" y1="102" x2="368" y2="102" stroke="var(--primary)" stroke-width="1" stroke-dasharray="7,3"/>
+      <!-- Steady rest if enabled -->
+      ${steady ? `<rect x="180" y="${(dYbot + b).toFixed(1)}" width="20" height="30" rx="2" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.6"/><text x="190" y="${(dYbot + b + 42).toFixed(1)}" fill="var(--ok)" font-size="10" font-weight="700" text-anchor="middle">中心架支承（抑鼓形）</text>` : `<line x1="190" y1="22" x2="190" y2="${(dYtop - b - 2).toFixed(1)}" stroke="var(--cad-angle)" stroke-width="2"/><polygon points="186,${(dYtop - b - 8).toFixed(1)} 194,${(dYtop - b - 8).toFixed(1)} 190,${(dYtop - b - 1).toFixed(1)}" fill="var(--cad-angle)"/><text x="198" y="34" fill="var(--cad-angle)" font-size="10.5" font-weight="700">背向力 F_y 让刀 y=${fmt(yEff, 4)}</text>`}
+      <!-- d1 and d2 labels -->
+      <line x1="68" y1="${dYtop}" x2="68" y2="${dYbot}" stroke="var(--primary)" stroke-width="1.2"/>
+      <text x="74" y="106" fill="var(--primary)" font-size="10.2" font-weight="700">d₂</text>
+      <line x1="190" y1="${(dYtop - b).toFixed(1)}" x2="190" y2="${(dYbot + b).toFixed(1)}" stroke="var(--cad-angle)" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <text x="196" y="106" fill="var(--cad-angle)" font-size="10.5" font-weight="700">d₁</text>
+      <text x="190" y="${steady ? 28 : 168}" fill="var(--fg-soft)" font-size="10.5" font-weight="700" text-anchor="middle">${steady ? '加中心架估算：Δd′ ≈ 2×(y/8) = ' + fmt(2 * yEff, 4) + ' mm（量级参考）' : '鼓形误差：Δd = d₁ − d₂ = 2(y − y₀) = ' + fmt(2 * dy, 4) + ' mm'}</text>
+    </svg>`;
   }
 
   function makeNormalSvg(mu, sigma, lsl, usl) {
@@ -2597,69 +3231,482 @@ const FLASHCARDS = [
       <text x="${sx(usl)}" y="${base + 24}" font-size="9.5" fill="var(--warn)" text-anchor="middle">USL ${usl.toFixed(3)}</text>
     </svg>`;
   }
+
   function getCalcSvg(type) {
     if (type === 'normal_c6') return makeNormalSvg(17.979, 0.04, 17.92, 18.03);
     if (type === 'normal_c7') return makeNormalSvg(11.974, 0.005, 11.957, 11.984);
     if (type === 'normal_c8') return makeNormalSvg(17.975, 0.01, 17.965, 18.000);
-    if (type === 'shaft_keyway_chain') return `<svg viewBox="0 0 360 128" style="max-width:400px;"><circle cx="88" cy="64" r="44" fill="var(--cad-work)" stroke="var(--cad-line)" stroke-width="1.7"/><circle cx="88" cy="64" r="38" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-dasharray="5,3"/><rect x="76" y="20" width="24" height="18" fill="var(--card)" stroke="var(--cad-line)"/><text x="150" y="34" font-size="11.2" fill="var(--fg)" font-weight="700">R₁ = 14.25(−0.050/0)</text><text x="150" y="54" font-size="11.2" fill="var(--teal)" font-weight="700">R₂ = 14(+0.004/+0.012)</text><text x="150" y="75" font-size="11.2" fill="var(--cad-angle)" font-weight="700">t = H + R₂ − R₁（封闭环 t）</text><text x="150" y="96" font-size="11.2" fill="var(--primary)" font-weight="700">H = 4.25(−0.004 / +0.098)</text></svg>`;
-    if (type === 'vblock_l123') return `<svg viewBox="0 0 360 124" style="max-width:400px;"><polygon points="56,60 116,112 176,60 176,118 56,118" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="1.6"/><circle cx="116" cy="54" r="32" fill="var(--cad-work)" stroke="var(--cad-line)" stroke-width="1.6"/><rect x="106" y="21" width="20" height="14" fill="var(--card)" stroke="var(--cad-line)"/><text x="192" y="38" font-size="11" fill="var(--fg)" font-weight="700">L₁（轴心 O）：T(d)/(2sin(α/2))</text><text x="192" y="64" font-size="11" fill="var(--cad-angle)" font-weight="700">L₂（上母线 M）：同向 + T(d)/2</text><text x="192" y="90" font-size="11" fill="var(--primary)" font-weight="700">L₃（下母线 N）：反向 − T(d)/2</text></svg>`;
-    if (type === 'ex9_chain') return `<svg viewBox="0 0 390 120" style="max-width:430px;"><line x1="40" y1="54" x2="310" y2="54" stroke="var(--cad-line)" stroke-width="1.4"/><line x1="40" y1="30" x2="40" y2="78" stroke="var(--cad-line)" stroke-width="1.6"/><line x1="145" y1="38" x2="145" y2="66" stroke="var(--cad-line)" stroke-width="1.4"/><line x1="280" y1="38" x2="280" y2="78" stroke="var(--cad-line)" stroke-width="1.4"/><line x1="310" y1="30" x2="310" y2="78" stroke="var(--cad-angle)" stroke-width="1.6"/><text x="92" y="42" font-size="11" fill="var(--primary)" text-anchor="middle" font-weight="700">← A₃ = 26 (增)</text><text x="228" y="42" font-size="11" fill="var(--primary)" text-anchor="middle" font-weight="700">← A₂ = 35 (增)</text><text x="92" y="74" font-size="11" fill="var(--ok)" text-anchor="middle" font-weight="700">A₄ = 25 (减) →</text><text x="212" y="74" font-size="11" fill="var(--ok)" text-anchor="middle" font-weight="700">A₅ = 35 (减) →</text><text x="295" y="98" font-size="11" fill="var(--cad-angle)" text-anchor="middle" font-weight="700">Z₃(闭) = 1(+0.31/−0.62)</text></svg>`;
-    if (type === 'vblock_keyway') return `<svg viewBox="0 0 320 122" style="max-width:340px;"><polygon points="65,58 125,112 185,58 185,118 65,118" fill="var(--cad-tool)" stroke="var(--cad-tool-stroke)" stroke-width="1.7"/><circle cx="125" cy="54" r="32" fill="var(--cad-work)" stroke="var(--cad-line)" stroke-width="1.6"/><rect x="115" y="21" width="20" height="14" fill="var(--card)" stroke="var(--cad-line)"/><text x="200" y="42" font-size="11" fill="var(--fg)" font-weight="700">α = 90° V 形块</text><text x="200" y="62" font-size="10.8" fill="var(--cad-angle)" font-weight="700">(T_d/2)·(1/sin45°−1)</text><text x="200" y="82" font-size="10.8" fill="var(--teal)" font-weight="700">= 0.00331 mm</text></svg>`;
-    if (type === 'sleeve_chain') return `<svg viewBox="0 0 360 105" style="max-width:400px;"><rect x="38" y="26" width="240" height="40" fill="var(--cad-work)" stroke="var(--cad-line)" stroke-width="1.5"/><line x1="182" y1="26" x2="182" y2="66" stroke="var(--cad-angle)" stroke-width="2"/><line x1="134" y1="26" x2="134" y2="66" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4,2"/><text x="158" y="96" font-size="10.5" text-anchor="middle" fill="var(--fg)">50±0.05（减环）</text><text x="110" y="16" font-size="10.5" text-anchor="middle" fill="var(--primary)" font-weight="700">L（增环）</text><text x="210" y="79" font-size="10.2" text-anchor="middle" fill="var(--teal)">30(0/+0.05) 增环</text><text x="158" y="50" font-size="10.5" text-anchor="middle" fill="var(--cad-angle)" font-weight="700">A₀=10</text></svg>`;
+    if (type === 'vblock_l123') return makeVblockLiveSvg(0.016, 90, 'top', 0.01131, 0.008, 'cb1');
+    if (type === 'vblock_keyway') return makeVblockLiveSvg(0.016, 90, 'bottom', 0.01131, 0.008, 'cb2');
+    if (type === 'mandrel_gap') return makeMandrelLiveSvg(0.021, 0.013, 0.007, 0.023, 'cb6');
+    if (type === 'drum_error') return makeDrumSvg(0.045, 0, false, 'cb5');
+    if (type === 'shaft_keyway_chain') return `<svg viewBox="0 0 420 176" style="max-width:460px;">
+      <!-- Rough turned shaft (dashed outer circle) & finished ground shaft -->
+      <circle cx="96" cy="96" r="56" fill="var(--cad-tool)" fill-opacity="0.32" stroke="var(--cad-tool-stroke)" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <circle cx="96" cy="96" r="46" fill="var(--cad-work)" stroke="var(--cad-line)" stroke-width="1.8"/>
+      <!-- Keyway slot cut from top -->
+      <rect x="82" y="40" width="28" height="28" fill="var(--card)" stroke="var(--cad-line)" stroke-width="1.6"/>
+      <line x1="96" y1="30" x2="96" y2="162" stroke="var(--cad-muted)" stroke-width="0.9" stroke-dasharray="4,3"/>
+      <line x1="30" y1="96" x2="162" y2="96" stroke="var(--cad-muted)" stroke-width="0.9" stroke-dasharray="4,3"/>
+      <!-- Vertical dimension guides -->
+      <line x1="96" y1="40" x2="210" y2="40" stroke="var(--cad-tool-stroke)" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="96" y1="50" x2="210" y2="50" stroke="var(--ok)" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="96" y1="68" x2="210" y2="68" stroke="var(--cad-angle)" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <line x1="96" y1="96" x2="210" y2="96" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="176" y1="40" x2="176" y2="68" stroke="var(--primary)" stroke-width="2.1"/>
+      <text x="182" y="56" fill="var(--primary)" font-size="10.5" font-weight="700">H</text>
+      <line x1="202" y1="50" x2="202" y2="68" stroke="var(--cad-angle)" stroke-width="2.1"/>
+      <text x="208" y="63" fill="var(--cad-angle)" font-size="10.5" font-weight="700">t</text>
+      <!-- Closed-loop explanation panel -->
+      <rect x="234" y="24" width="174" height="128" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+      <text x="246" y="46" fill="var(--fg)" font-size="11" font-weight="700">折算为半径入链：</text>
+      <text x="246" y="68" fill="var(--cad-tool-stroke)" font-size="10.4" font-weight="600">R₁ = 14.25(0/−0.050) [减]</text>
+      <text x="246" y="88" fill="var(--ok)" font-size="10.4" font-weight="600">R₂ = 14(+0.012/+0.004) [增]</text>
+      <text x="246" y="108" fill="var(--cad-angle)" font-size="10.4" font-weight="700">t = H + R₂ − R₁ [封闭环]</text>
+      <text x="246" y="132" fill="var(--primary)" font-size="10.8" font-weight="700">⇒ H = 4.25(+0.098/−0.004)</text>
+    </svg>`;
+    if (type === 'ex9_chain') return `<svg viewBox="0 0 444 176" style="max-width:480px;">
+      <!-- Stepped shaft profile: solid finish + dashed rough envelope -->
+      <!-- Datum face 1 at x=54, finish I at x=156, finish II at x=336, rough I at x=174, rough II at x=362 -->
+      <line x1="20" y1="90" x2="412" y2="90" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="7,3"/>
+      <!-- Finish shaft body -->
+      <path d="M 54 64 L 156 64 L 156 50 L 336 50 L 336 130 L 156 130 L 156 116 L 54 116 Z" fill="var(--cad-work)" stroke="var(--cad-line)" stroke-width="1.8"/>
+      <!-- Rough II allowance strip (Z3) -->
+      <rect x="336" y="50" width="26" height="80" fill="var(--err-soft)" stroke="var(--cad-angle)" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <!-- Rough I face dashed -->
+      <line x1="174" y1="48" x2="174" y2="132" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="4,2"/>
+      <!-- Face labels -->
+      <text x="54" y="42" fill="var(--fg)" font-size="10.2" font-weight="700" text-anchor="middle">面 1</text>
+      <text x="150" y="42" fill="var(--ok)" font-size="10" font-weight="700" text-anchor="end">I精</text>
+      <text x="179" y="42" fill="var(--primary)" font-size="10" font-weight="700" text-anchor="start">I粗</text>
+      <text x="331" y="42" fill="var(--ok)" font-size="10" font-weight="700" text-anchor="end">II精</text>
+      <text x="367" y="42" fill="var(--cad-angle)" font-size="10" font-weight="700" text-anchor="start">II粗</text>
+      <!-- Extension lines down to vector loop -->
+      <line x1="54" y1="116" x2="54" y2="162" stroke="var(--border-strong)" stroke-width="1"/>
+      <line x1="156" y1="130" x2="156" y2="162" stroke="var(--border-strong)" stroke-width="1"/>
+      <line x1="174" y1="132" x2="174" y2="150" stroke="var(--border-strong)" stroke-width="1"/>
+      <line x1="336" y1="130" x2="336" y2="162" stroke="var(--border-strong)" stroke-width="1"/>
+      <line x1="362" y1="130" x2="362" y2="162" stroke="var(--border-strong)" stroke-width="1"/>
+      <!-- Top vector loop (increasing: left arrows) -->
+      <line x1="174" y1="22" x2="54" y2="22" stroke="var(--primary)" stroke-width="2"/>
+      <polygon points="62,18 54,22 62,26" fill="var(--primary)"/>
+      <text x="114" y="16" fill="var(--primary)" font-size="10.2" font-weight="700" text-anchor="middle">A₃ = 26（增环）</text>
+      <line x1="362" y1="22" x2="174" y2="22" stroke="var(--primary)" stroke-width="2"/>
+      <polygon points="182,18 174,22 182,26" fill="var(--primary)"/>
+      <text x="268" y="16" fill="var(--primary)" font-size="10.2" font-weight="700" text-anchor="middle">A₂ = 35（增环）</text>
+      <!-- Bottom vector loop (decreasing: right arrows) + Z3 closing -->
+      <line x1="54" y1="148" x2="156" y2="148" stroke="var(--ok)" stroke-width="2"/>
+      <polygon points="148,144 156,148 148,152" fill="var(--ok)"/>
+      <text x="105" y="164" fill="var(--ok)" font-size="10.2" font-weight="700" text-anchor="middle">A₄ = 25（减环）</text>
+      <line x1="156" y1="148" x2="336" y2="148" stroke="var(--ok)" stroke-width="2"/>
+      <polygon points="328,144 336,148 328,152" fill="var(--ok)"/>
+      <text x="246" y="164" fill="var(--ok)" font-size="10.2" font-weight="700" text-anchor="middle">A₅ = 35（减环）</text>
+      <line x1="336" y1="148" x2="362" y2="148" stroke="var(--cad-angle)" stroke-width="2.8"/>
+      <text x="358" y="165" fill="var(--cad-angle)" font-size="10.2" font-weight="700" text-anchor="middle">Z₃=1(+0.31/−0.62)</text>
+      <text x="349" y="94" fill="var(--cad-angle)" font-size="10" font-weight="700" text-anchor="middle">Z₃</text>
+    </svg>`;
+    if (type === 'single_time') return `<svg viewBox="0 0 430 98" style="max-width:460px;">
+      <text x="12" y="20" fill="var(--fg)" font-size="10.8" font-weight="700">T_单件 构成比例示意（操作时间 = 2.5 + 0.6 = 3.1 min）</text>
+      <rect x="12" y="32" width="286" height="28" fill="var(--primary)" rx="3"/>
+      <text x="155" y="50" fill="#fff" font-size="10.2" font-weight="700" text-anchor="middle">T_基本 2.50 min (76.1%)</text>
+      <rect x="300" y="32" width="68" height="28" fill="var(--ok)" rx="3"/>
+      <text x="334" y="50" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle">辅助 0.60</text>
+      <rect x="370" y="32" width="28" height="28" fill="var(--warn)" rx="2"/>
+      <rect x="400" y="32" width="18" height="28" fill="var(--err)" rx="2"/>
+      <text x="12" y="80" fill="var(--fg-soft)" font-size="9.3">基本 2.50 · 辅助 0.60（操作=3.10） · 服务 4%=0.124 · 休息 2%=0.062 ⇒ T_单件=3.286 min</text>
+    </svg>`;
     return '';
+  }
+
+  // ==================== 3-IN-1 CALCULATOR ENGINE ====================
+  function renderChainLoopSvg(rows, res, isInverse, targetName) {
+    const inc = rows.filter(r => r.sign === 1);
+    const dec = rows.filter(r => r.sign === -1);
+    const xSign = Number($('#ch-x-sign')?.value || 1);
+    if (isInverse) {
+      if (xSign === 1) inc.push({ name: 'X (待求)', nom: res.nom, isX: true });
+      else dec.push({ name: 'X (待求)', nom: res.nom, isX: true });
+    }
+    const incSum = inc.reduce((s, r) => s + Math.max(0.1, Math.abs(r.nom)), 0) || 1;
+    const decSum = dec.reduce((s, r) => s + Math.max(0.1, Math.abs(r.nom)), 0) || 1;
+    const maxS = Math.max(incSum, decSum, 1);
+    const x0 = 24, W = 372;
+    let html = `<svg viewBox="0 0 420 112"><text x="16" y="16" fill="var(--cad-muted)" font-size="10" font-weight="700">矢量化封闭环示意（上行 ← 增环，下行 → 减环，红线闭合）</text>`;
+    let cx = x0;
+    inc.forEach(r => {
+      const w = Math.max(38, (Math.max(0.1, Math.abs(r.nom)) / maxS) * (W - 24));
+      const x1 = cx + Math.min(w, x0 + W - cx);
+      const col = r.isX ? 'var(--cad-angle)' : 'var(--primary)';
+      html += `<line x1="${x1.toFixed(1)}" y1="42" x2="${cx.toFixed(1)}" y2="42" stroke="${col}" stroke-width="${r.isX ? 2.6 : 2}" ${r.isX ? 'stroke-dasharray="5,2"' : ''}/>
+        <polygon points="${(cx + 7).toFixed(1)},38 ${cx.toFixed(1)},42 ${(cx + 7).toFixed(1)},46" fill="${col}"/>
+        <text x="${((cx + x1) / 2).toFixed(1)}" y="35" fill="${col}" font-size="10" font-weight="700" text-anchor="middle">${esc(r.name)} (${fmt(r.nom, 2)})</text>`;
+      cx = x1;
+    });
+    let dx = x0;
+    dec.forEach(r => {
+      const w = Math.max(38, (Math.max(0.1, Math.abs(r.nom)) / maxS) * (W - 24));
+      const x1 = dx + Math.min(w, x0 + W - dx);
+      const col = r.isX ? 'var(--cad-angle)' : 'var(--ok)';
+      html += `<line x1="${dx.toFixed(1)}" y1="74" x2="${x1.toFixed(1)}" y2="74" stroke="${col}" stroke-width="${r.isX ? 2.6 : 2}" ${r.isX ? 'stroke-dasharray="5,2"' : ''}/>
+        <polygon points="${(x1 - 7).toFixed(1)},70 ${x1.toFixed(1)},74 ${(x1 - 7).toFixed(1)},78" fill="${col}"/>
+        <text x="${((dx + x1) / 2).toFixed(1)}" y="90" fill="${col}" font-size="10" font-weight="700" text-anchor="middle">${esc(r.name)} (${fmt(r.nom, 2)})</text>`;
+      dx = x1;
+    });
+    const endL = Math.max(cx, dx);
+    html += `<line x1="${x0}" y1="42" x2="${x0}" y2="74" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="3,2"/>`;
+    if (!isInverse) {
+      const sx = Math.min(cx, dx), ex = Math.max(cx, dx);
+      const tx = Math.abs(ex - sx) < 6 ? endL + 6 : (sx + ex) / 2;
+      html += `<line x1="${sx.toFixed(1)}" y1="58" x2="${(Math.abs(ex - sx) < 6 ? ex + 18 : ex).toFixed(1)}" y2="58" stroke="var(--cad-angle)" stroke-width="2.6" stroke-dasharray="4,2"/>
+        <text x="${tx.toFixed(1)}" y="106" fill="var(--cad-angle)" font-size="10.2" font-weight="700" text-anchor="middle">${esc(targetName)} = ${fmt(res.nom, 3)} (${fmtSign(res.es, 3)}/${fmtSign(res.ei, 3)})</text>`;
+    } else {
+      html += `<line x1="${endL.toFixed(1)}" y1="42" x2="${endL.toFixed(1)}" y2="74" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="210" y="106" fill="var(--cad-angle)" font-size="10.2" font-weight="700" text-anchor="middle">已知封闭环 ${esc(targetName)} ⇒ 反求 X = ${fmt(res.nom, 3)} (${fmtSign(res.es, 3)}/${fmtSign(res.ei, 3)})</text>`;
+    }
+    html += `</svg>`;
+    return html;
+  }
+
+  function renderChainCalc() {
+    const isInv = ui.chainMode === 'inverse';
+    $$('#chain-mode-tabs .seg-tab').forEach(b => b.classList.toggle('active', b.dataset.chmode === ui.chainMode));
+    $('#chain-target-box').classList.toggle('hidden', !isInv);
+    $('#chain-tbl-title').textContent = isInv ? '已知组成环清单（自动反算 X）' : '组成环清单（极值法正算封闭环）';
+    $('#btn-chain-ex9').classList.toggle('active', ui.calcPreset === 'ex9');
+    $('#btn-chain-ex516').classList.toggle('active', ui.calcPreset === 'ex516');
+    $('#btn-chain-blank').classList.toggle('active', ui.calcPreset === 'blank');
+
+    const tbody = $('#calc-chain-rows');
+    tbody.innerHTML = ui.chainRows.map((r, i) => `<tr>
+      <td><input class="input" style="padding:3px 5px;width:62px;font-size:12px;" value="${esc(r.name)}" data-cr="${i}:name"/></td>
+      <td><select class="select" style="padding:3px 4px;font-size:12px;" data-cr="${i}:sign"><option value="1" ${r.sign === 1 ? 'selected' : ''}>增(+)</option><option value="-1" ${r.sign === -1 ? 'selected' : ''}>减(−)</option></select></td>
+      <td><input type="number" step="0.01" class="input tabular" style="padding:3px 5px;width:64px;font-size:12px;" value="${r.nom}" data-cr="${i}:nom"/></td>
+      <td><input type="number" step="0.001" class="input tabular" style="padding:3px 5px;width:64px;font-size:12px;" value="${r.es}" data-cr="${i}:es"/></td>
+      <td><input type="number" step="0.001" class="input tabular" style="padding:3px 5px;width:64px;font-size:12px;" value="${r.ei}" data-cr="${i}:ei"/></td>
+      <td><button type="button" class="btn btn-ghost btn-sm" data-cr-del="${i}" aria-label="删除">×</button></td>
+    </tr>`).join('');
+    $$('[data-cr]', tbody).forEach(el => el.oninput = () => {
+      const [i, k] = el.dataset.cr.split(':');
+      ui.chainRows[i][k] = k === 'name' ? el.value : Number(el.value);
+      ui.calcPreset = 'custom';
+      updateChainResult();
+    });
+    $$('[data-cr-del]', tbody).forEach(b => b.onclick = () => {
+      if (ui.chainRows.length <= 1) return;
+      ui.chainRows.splice(Number(b.dataset.crDel), 1);
+      ui.calcPreset = 'custom';
+      renderChainCalc();
+    });
+    updateChainResult();
+  }
+
+  function updateChainResult() {
+    const out = $('#calc-chain-out'), svgWrap = $('#calc-chain-svg');
+    const isInv = ui.chainMode === 'inverse';
+    const badRow = ui.chainRows.find(r => r.es < r.ei);
+    if (badRow) {
+      out.innerHTML = `<span class="text-err">⚠ 环「${esc(badRow.name)}」上偏差 ES (${badRow.es}) 小于下偏差 EI (${badRow.ei})，请互换后重试。</span>`;
+      svgWrap.innerHTML = '';
+      return;
+    }
+    let sNom = 0, sEs = 0, sEi = 0, sTol = 0;
+    ui.chainRows.forEach(r => {
+      if (r.sign === 1) { sNom += r.nom; sEs += r.es; sEi += r.ei; }
+      else { sNom -= r.nom; sEs -= r.ei; sEi -= r.es; }
+      sTol += (r.es - r.ei);
+    });
+    if (!isInv) {
+      const aMax = sNom + sEs, aMin = sNom + sEi;
+      const warnMin = aMin <= 0 ? `<div class="xs text-err" style="margin-top:4px;">⚠ 提示：最小值 A₀min = ${fmt(aMin, 3)} ≤ 0（若计算余量，存在切空风险！）</div>` : '';
+      out.innerHTML = `
+        <div class="f-line"><span>方程</span><span>A₀ = Σ增 − Σ减</span></div>
+        <div class="f-line"><span>公差校验</span><span>T₀ = ΣT_i = ${fmt(sTol, 3)} mm</span></div>
+        <div class="f-line"><span>极值范围</span><span>[${fmt(aMin, 3)}, ${fmt(aMax, 3)}] mm</span></div>
+        <div class="f-res">封闭环 A₀ = ${fmt(sNom, 3)}（ES ${fmtSign(sEs, 3)} / EI ${fmtSign(sEi, 3)}）mm</div>
+        ${warnMin}`;
+      svgWrap.innerHTML = renderChainLoopSvg(ui.chainRows, { nom: sNom, es: sEs, ei: sEi }, false, ui.calcPreset === 'ex9' ? 'Z₃' : 'A₀');
+    } else {
+      const a0Name = $('#ch-a0-name').value || 'A₀';
+      const a0Nom = Number($('#ch-a0-nom').value) || 0;
+      const a0Es = Number($('#ch-a0-es').value) || 0;
+      const a0Ei = Number($('#ch-a0-ei').value) || 0;
+      const xSign = Number($('#ch-x-sign').value) || 1;
+      if (a0Es < a0Ei) {
+        out.innerHTML = `<span class="text-err">⚠ 封闭环 ES (${a0Es}) 小于 EI (${a0Ei})，请检查。</span>`;
+        svgWrap.innerHTML = ''; return;
+      }
+      // If X is increasing: A0 = X + s => X = A0 - s; ES(A0)=ES(X)+sEs => ES(X)=ES(A0)-sEs; EI(X)=EI(A0)-sEi
+      // If X is decreasing: A0 = s - X => X = s - A0; ES(A0)=sEs-EI(X) => EI(X)=sEs-ES(A0); EI(A0)=sEi-ES(X) => ES(X)=sEi-EI(A0)
+      const xNom = xSign === 1 ? (a0Nom - sNom) : (sNom - a0Nom);
+      const xEs = xSign === 1 ? (a0Es - sEs) : (sEi - a0Ei);
+      const xEi = xSign === 1 ? (a0Ei - sEi) : (sEs - a0Es);
+      const tA0 = a0Es - a0Ei, tX = xEs - xEi;
+      const warnTol = tX < 0 ? `<div class="xs text-err" style="margin-top:4px;">⚠ 已知环公差和 (${fmt(sTol, 3)}) 已超出封闭环公差 (${fmt(tA0, 3)})，无法分配！</div>` : '';
+      out.innerHTML = `
+        <div class="f-line"><span>反算方程</span><span>${esc(a0Name)} = ${xSign === 1 ? '+X' : '−X'} + 已知项</span></div>
+        <div class="f-line"><span>公差校验</span><span>T(X) = T(${esc(a0Name)}) − ΣT_i = ${fmt(tA0, 3)} − ${fmt(sTol, 3)} = ${fmt(tX, 3)} mm</span></div>
+        <div class="f-line"><span>极值范围</span><span>[${fmt(xNom + xEi, 3)}, ${fmt(xNom + xEs, 3)}] mm</span></div>
+        <div class="f-res">未知环 X = ${fmt(xNom, 3)}（ES ${fmtSign(xEs, 3)} / EI ${fmtSign(xEi, 3)}）mm</div>
+        ${warnTol}`;
+      svgWrap.innerHTML = renderChainLoopSvg(ui.chainRows, { nom: xNom, es: xEs, ei: xEi }, true, a0Name);
+    }
+  }
+
+  function applyChainPreset(id) {
+    ui.calcPreset = id;
+    if (id === 'ex9') {
+      ui.chainMode = 'forward';
+      ui.chainRows = [
+        { name: 'A₃', nom: 26, es: 0, ei: -0.28, sign: 1 },
+        { name: 'A₂', nom: 35, es: 0, ei: -0.34, sign: 1 },
+        { name: 'A₄', nom: 25, es: 0, ei: -0.14, sign: -1 },
+        { name: 'A₅', nom: 35, es: 0, ei: -0.17, sign: -1 }
+      ];
+    } else if (id === 'ex516') {
+      ui.chainMode = 'inverse';
+      ui.chainRows = [
+        { name: 'R₂', nom: 14, es: 0.012, ei: 0.004, sign: 1 },
+        { name: 'R₁', nom: 14.25, es: 0, ei: -0.050, sign: -1 }
+      ];
+      $('#ch-a0-name').value = 't (闭)';
+      $('#ch-a0-nom').value = 4;
+      $('#ch-a0-es').value = 0.16;
+      $('#ch-a0-ei').value = 0;
+      $('#ch-x-sign').value = '1';
+    } else {
+      ui.chainMode = 'forward';
+      ui.chainRows = [
+        { name: 'A₁', nom: 30, es: 0.05, ei: -0.05, sign: 1 },
+        { name: 'A₂', nom: 20, es: 0, ei: -0.04, sign: -1 },
+        { name: 'A₃', nom: 10, es: 0.02, ei: 0, sign: -1 }
+      ];
+    }
+    renderChainCalc();
+  }
+
+  function updateNormCalc() { /* Removed per PPT scope */ }
+
+  function updateLocCalc() {
+    const mode = $('#lc-mode').value;
+    const isV = mode === 'vblock';
+    $('#lc-vblock-box').classList.toggle('hidden', !isV);
+    $('#lc-mandrel-box').classList.toggle('hidden', isV);
+    const out = $('#lc-out'), comp = $('#lc-comp-wrap'), svg = $('#lc-svg');
+    if (isV) {
+      const td = Math.max(0, Number($('#lc-td').value) || 0);
+      const ang = Number($('#lc-alpha').value);
+      const ref = $('#lc-ref').value;
+      if (!Number.isFinite(ang) || ang <= 5 || ang >= 175) {
+        out.innerHTML = `<span class="text-err">⚠ V 形块夹角 α 需在 (5°, 175°) 之间。</span>`;
+        comp.innerHTML = ''; svg.innerHTML = ''; return;
+      }
+      const s = Math.sin(ang * Math.PI / 360);
+      const djw = td / (2 * s), djb = td / 2;
+      const l1 = djw, l2 = djw + djb, l3 = djw - djb;
+      const cur = ref === 'top' ? l2 : (ref === 'bottom' ? l3 : l1);
+      const signStr = ref === 'top' ? '同向相加 (Δⱼᵥ + Δⱼᵦ)' : (ref === 'bottom' ? '反向相减 (Δⱼᵥ − Δⱼᵦ)' : '基准重合 (Δⱼᵦ = 0)');
+      out.innerHTML = `
+        <div class="f-line"><span>Δⱼᵥ = T(d)/(2sin(α/2))</span><span>${fmt(djw, 5)} mm</span></div>
+        <div class="f-line"><span>Δⱼᵦ = T(d)/2（非轴心基准）</span><span>${fmt(djb, 5)} mm</span></div>
+        <div class="f-line"><span>合成方向</span><span>${signStr}</span></div>
+        <div class="f-res">当前 Δ_dw = ${fmt(cur, 5)} mm</div>`;
+      comp.innerHTML = `<table class="data-table calc-comp-table">
+        <thead><tr><th>基准位置</th><th>公式</th><th>Δ_dw (mm)</th></tr></thead>
+        <tbody>
+          <tr class="${ref === 'center' ? 'active-row' : ''}"><td>L₁ 轴心 O</td><td class="mono">Δⱼᵥ</td><td class="tabular">${fmt(l1, 5)}</td></tr>
+          <tr class="${ref === 'top' ? 'active-row' : ''}"><td>L₂ 上母线 M</td><td class="mono">Δⱼᵥ + T/2</td><td class="tabular">${fmt(l2, 5)}</td></tr>
+          <tr class="${ref === 'bottom' ? 'active-row' : ''}"><td>L₃ 下母线 N</td><td class="mono">Δⱼᵥ − T/2</td><td class="tabular">${fmt(l3, 5)}</td></tr>
+        </tbody>
+      </table>`;
+      svg.innerHTML = makeVblockLiveSvg(td, ang, ref, djw, djb, 'lcv');
+    } else {
+      const tD = Math.max(0, Number($('#lc-tD').value) || 0);
+      const td2 = Math.max(0, Number($('#lc-td2').value) || 0);
+      const xmin = Math.max(0, Number($('#lc-xmin').value) || 0);
+      const djb = Math.max(0, Number($('#lc-djb').value) || 0);
+      const xmax = tD + td2 + xmin, single = (tD + td2) / 2;
+      out.innerHTML = `
+        <div class="f-line"><span>最大间隙 X_max = T_D + T_d + X_min</span><span>${fmt(xmax, 4)} mm</span></div>
+        <div class="f-line"><span>任意方向总 Δ_dw = Δⱼᵦ + X_max</span><span>${fmt(djb + xmax, 4)} mm</span></div>
+        <div class="f-res">单侧贴紧总 Δ_dw = Δⱼᵦ + (T_D+T_d)/2 = ${fmt(djb + single, 4)} mm</div>`;
+      comp.innerHTML = `<table class="data-table">
+        <thead><tr><th>接触工况</th><th>Δⱼᵥ (mm)</th><th>总 Δ_dw (mm)</th></tr></thead>
+        <tbody>
+          <tr><td>任意方向变动</td><td class="tabular">${fmt(xmax, 4)}</td><td class="tabular fw-700 text-primary">${fmt(djb + xmax, 4)}</td></tr>
+          <tr><td>重力/单侧贴紧</td><td class="tabular">${fmt(single, 4)}</td><td class="tabular fw-700 text-ok">${fmt(djb + single, 4)}</td></tr>
+        </tbody>
+      </table>`;
+      svg.innerHTML = makeMandrelLiveSvg(tD, td2, xmin, djb, 'lcm');
+    }
+  }
+
+  function updateSysCalc() {
+    const y = Math.max(0, Number($('#sys-y').value) || 0);
+    const y0 = Math.max(0, Number($('#sys-y0').value) || 0);
+    const steady = $('#sys-steady').value === '1';
+    const dy = Math.max(0, y - y0);
+    const dd = 2 * dy, ddSteady = 2 * Math.max(0, y / 8 - y0);
+    $('#sys-drum-out').innerHTML = steady
+      ? `<div class="f-line"><span>原跨中让刀 y</span><span>${fmt(y, 4)} mm</span></div>
+         <div class="f-line"><span>加中心架后跨度减半估算 y′ ≈ y/8</span><span>${fmt(y / 8, 4)} mm</span></div>
+         <div class="f-res">估算直径差 Δd′ ≈ ${fmt(ddSteady, 4)} mm（量级参考）</div>`
+      : `<div class="f-line"><span>半径方向净让刀 Δy = y − y₀</span><span>${fmt(dy, 4)} mm</span></div>
+         <div class="f-res">鼓形直径差 Δd = 2(y − y₀) = ${fmt(dd, 4)} mm</div>`;
+    $('#sys-drum-svg').innerHTML = makeDrumSvg(y, y0, steady, 'sysc');
+
+    const tb = Math.max(0, Number($('#tm-tb').value) || 0);
+    const ta = Math.max(0, Number($('#tm-ta').value) || 0);
+    const ks = Math.max(0, Number($('#tm-ks').value) || 0) / 100;
+    const kr = Math.max(0, Number($('#tm-kr').value) || 0) / 100;
+    const tpz = Math.max(0, Number($('#tm-tpz').value) || 0);
+    const n = Math.max(1, Number($('#tm-n').value) || 1);
+    const top = tb + ta, ts = top * ks, tr = top * kr;
+    const tSingle = top + ts + tr, tLot = tSingle + tpz / n;
+    const denom = Math.max(0.001, tSingle);
+    $('#sys-time-out').innerHTML = `
+      <div class="f-line"><span>操作时间 = T_基本 + T_辅助</span><span>${fmt(top, 3)} min</span></div>
+      <div class="f-line"><span>T_服务 (${(ks * 100).toFixed(1)}%) / T_休息 (${(kr * 100).toFixed(1)}%)</span><span>${fmt(ts, 3)} / ${fmt(tr, 3)} min</span></div>
+      <div class="f-line"><span>单件时间 T_单件</span><span>${fmt(tSingle, 3)} min</span></div>
+      <div class="f-res">核算时间 T_核 = T_单件 + T_准终/N = ${fmt(tLot, 3)} min</div>`;
+    $('#sys-time-bar').innerHTML = `<div class="time-bar">
+      <div class="time-seg" style="width:${(tb / denom * 100).toFixed(1)}%;background:var(--primary);">${tb >= 0.4 ? '基本' : ''}</div>
+      <div class="time-seg" style="width:${(ta / denom * 100).toFixed(1)}%;background:var(--ok);">${ta >= 0.25 ? '辅' : ''}</div>
+      <div class="time-seg" style="width:${(ts / denom * 100).toFixed(1)}%;background:var(--warn);"></div>
+      <div class="time-seg" style="width:${(tr / denom * 100).toFixed(1)}%;background:var(--err);"></div>
+    </div>
+    <div class="time-legend">
+      <span><i class="time-dot" style="background:var(--primary);"></i>基本 ${(tb / denom * 100).toFixed(1)}%</span>
+      <span><i class="time-dot" style="background:var(--ok);"></i>辅助 ${(ta / denom * 100).toFixed(1)}%</span>
+      <span><i class="time-dot" style="background:var(--warn);"></i>服务 ${(ts / denom * 100).toFixed(1)}%</span>
+      <span><i class="time-dot" style="background:var(--err);"></i>休息 ${(tr / denom * 100).toFixed(1)}%</span>
+    </div>`;
+  }
+
+  function setCalcTab(tab) {
+    ui.calcTab = tab;
+    $$('#calc-wb-tabs .seg-tab').forEach(b => b.classList.toggle('active', b.dataset.ctab === tab));
+    $('#calc-pane-chain').classList.toggle('hidden', tab !== 'chain');
+    $('#calc-pane-loc').classList.toggle('hidden', tab !== 'loc');
+    $('#calc-pane-sys').classList.toggle('hidden', tab !== 'sys');
+    if (tab === 'chain') renderChainCalc();
+    else if (tab === 'loc') updateLocCalc();
+    else updateSysCalc();
+  }
+
+  function loadCalcPreset(p) {
+    if (!p) return;
+    setCalcTab(p.tab);
+    if (p.tab === 'chain') {
+      applyChainPreset(p.id);
+    } else if (p.tab === 'loc') {
+      $('#lc-mode').value = p.mode;
+      if (p.mode === 'vblock') {
+        $('#lc-td').value = p.td; $('#lc-alpha').value = p.alpha; $('#lc-ref').value = p.ref;
+      } else {
+        $('#lc-tD').value = p.tD; $('#lc-td2').value = p.td2; $('#lc-xmin').value = p.xmin; $('#lc-djb').value = p.djb;
+      }
+      updateLocCalc();
+    } else if (p.tab === 'sys') {
+      if (p.y !== undefined) { $('#sys-y').value = p.y; $('#sys-y0').value = p.y0; $('#sys-steady').value = String(p.steady); }
+      if (p.tb !== undefined) { $('#tm-tb').value = p.tb; $('#tm-ta').value = p.ta; $('#tm-ks').value = p.ks; $('#tm-kr').value = p.kr; $('#tm-tpz').value = p.tpz; $('#tm-n').value = p.n; }
+      updateSysCalc();
+    }
+    const anchor = $('#calc-wb-tabs');
+    if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast('已载入题目参数到计算器');
   }
 
   function renderCalcList() {
     $$('#calc-cat-chips .chip').forEach(b => b.classList.toggle('active', b.dataset.ccat === ui.calcCat));
+    const doneMap = state.calcDone || {};
+    const mBadge = $('#calc-master-badge');
+    if (mBadge) mBadge.textContent = `已掌握 ${getCalcMasterCount()} / ${CALC_BANK.length}`;
     const list = CALC_BANK.filter(c => ui.calcCat === 'all' || c.cat === ui.calcCat);
     $('#calc-list').innerHTML = list.map((c, idx) => {
-      const catLbl = { loc: 'V形块定位', chain: '尺寸链', sys: '鼓形弯曲' }[c.cat] || '计算题';
+      const catLbl = { loc: '定位误差', chain: '尺寸链', sys: '鼓形与工时' }[c.cat] || '计算题';
       const svg = getCalcSvg(c.svgType);
-      return `<article class="card card-tight">
-        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px;">
-          <span class="badge badge-primary">${catLbl}</span><span class="badge badge-neutral">Ch.${c.ch}</span><span class="badge badge-neutral">${esc(c.src)}</span>
-          ${c.trap ? `<span class="badge badge-warn">易错母题</span>` : ''}
+      const r = doneMap[c.id] || 0;
+      const favKey = `calc:${c.id}`, isFav = !!state.favs[favKey];
+      const self = ui.calcSelf[c.id] || {};
+      let checkHtml = '';
+      if (c.check?.type === 'num') {
+        checkHtml = `<div class="calc-check-row">
+          <span class="xs fw-700">${esc(c.check.prompt)}</span>
+          <input type="number" step="any" class="input-inline tabular" style="width:110px;" data-cchk-in="${c.id}" value="${esc(self.val ?? '')}" placeholder="输入数值"/>
+          <button type="button" class="btn btn-primary btn-sm" data-cchk-btn="${c.id}">核对</button>
+          ${self.checked ? `<span class="calc-ans-feedback ${self.ok ? 'text-ok' : 'text-err'}">${self.ok ? '✓ 数值准确！' : `✗ 参考约 ${c.check.target} ${c.check.unit}`}</span>` : ''}
+        </div>`;
+      } else if (c.check?.type === 'choice') {
+        checkHtml = `<div class="calc-check-row">
+          <span class="xs fw-700">${esc(c.check.prompt)}</span>
+          ${c.check.opts.map((o, j) => `<button type="button" class="btn btn-sm ${self.checked ? (j === c.check.ans ? 'btn-ok' : (self.pick === j ? 'btn-danger' : 'btn-ghost')) : 'btn-surface'}" data-cchk-opt="${c.id}:${j}">${esc(o)}</button>`).join('')}
+        </div>`;
+      }
+      return `<article class="card card-tight calc-card ${r === 2 ? 'mastered' : (r === 1 ? 'fuzzy' : '')}">
+        <div class="calc-card-head">
+          <div style="flex:1;min-width:220px;">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px;">
+              <span class="badge badge-primary">${catLbl}</span>
+              <span class="badge ${c.core ? 'badge-teal' : 'badge-neutral'}">${c.core ? '核心原题' : '高频拓展'}</span>
+              <span class="badge badge-neutral">Ch.${c.ch}</span>
+              <span class="badge badge-neutral">${esc(c.src)}</span>
+              ${c.trap ? `<span class="badge badge-warn">易错母题</span>` : ''}
+            </div>
+            <h3 style="margin:0;font-size:14.4px;font-weight:700;line-height:1.45;">${esc(c.title)}</h3>
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            ${c.preset ? `<button type="button" class="btn btn-sm btn-teal" data-cload="${c.id}">载入计算器</button>` : ''}
+            <button type="button" class="btn btn-sm ${r === 0 ? 'btn-surface active' : 'btn-ghost'}" data-crate="${c.id}:0">未练</button>
+            <button type="button" class="btn btn-sm ${r === 1 ? 'btn-warn' : 'btn-ghost'}" data-crate="${c.id}:1">模糊</button>
+            <button type="button" class="btn btn-sm ${r === 2 ? 'btn-ok' : 'btn-ghost'}" data-crate="${c.id}:2">掌握</button>
+            <button type="button" class="btn btn-sm ${isFav ? 'btn-warn' : 'btn-surface'}" data-cfav="${favKey}">${isFav ? '已藏' : '收藏'}</button>
+          </div>
         </div>
-        <h3 style="margin:0 0 5px;font-size:14.2px;font-weight:800;">${esc(c.title)}</h3>
-        <p class="small" style="margin:0 0 8px;line-height:1.6;">${c.problem}</p>
-        ${svg ? `<div class="svg-stage" style="margin-bottom:8px;padding:6px;">${svg}</div>` : ''}
-        <details class="collapsible" ${idx === 0 ? 'open' : ''}>
+        <p class="small" style="margin:0 0 8px;line-height:1.65;">${c.problem}</p>
+        ${svg ? `<div class="svg-stage calc-svg-box ${c.cat === 'loc' ? 'compact' : ''}" style="margin-bottom:6px;">${svg}</div>` : ''}
+        ${checkHtml}
+        <details class="collapsible" ${idx === 0 ? 'open' : ''} style="margin-top:8px;">
           <summary>展开分步解答（答案：${esc(c.finalAns)}）</summary>
           <ol class="step-list">${c.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+          ${c.trapNote ? `<div class="calc-trap-note"><strong>易错提醒：</strong>${esc(c.trapNote)}</div>` : ''}
+          ${c.rubric ? `<div class="calc-rubric"><strong>10 分采分参考：</strong>${esc(c.rubric)}</div>` : ''}
         </details>
       </article>`;
     }).join('');
-  }
 
-  function renderChainCalc() {
-    const tbody = $('#calc-chain-rows');
-    tbody.innerHTML = ui.chainRows.map((r, i) => `<tr>
-      <td><input class="input" style="padding:3px 5px;width:66px;font-size:12px;" value="${esc(r.name)}" data-cr="${i}:name"/></td>
-      <td><select class="select" style="padding:3px 4px;font-size:12px;" data-cr="${i}:sign"><option value="1" ${r.sign === 1 ? 'selected' : ''}>增(+)</option><option value="-1" ${r.sign === -1 ? 'selected' : ''}>减(−)</option></select></td>
-      <td><input type="number" step="0.01" class="input tabular" style="padding:3px 5px;width:58px;font-size:12px;" value="${r.nom}" data-cr="${i}:nom"/></td>
-      <td><input type="number" step="0.001" class="input tabular" style="padding:3px 5px;width:62px;font-size:12px;" value="${r.es}" data-cr="${i}:es"/></td>
-      <td><input type="number" step="0.001" class="input tabular" style="padding:3px 5px;width:62px;font-size:12px;" value="${r.ei}" data-cr="${i}:ei"/></td>
-      <td><button type="button" class="btn btn-ghost btn-sm" data-cr-del="${i}">×</button></td>
-    </tr>`).join('');
-    $$('[data-cr]', tbody).forEach(el => el.oninput = () => { const [i, k] = el.dataset.cr.split(':'); ui.chainRows[i][k] = k === 'name' ? el.value : Number(el.value); updateChainResult(); });
-    $$('[data-cr-del]', tbody).forEach(b => b.onclick = () => { if (ui.chainRows.length <= 1) return; ui.chainRows.splice(Number(b.dataset.crDel), 1); renderChainCalc(); });
-    updateChainResult();
-  }
-  function updateChainResult() {
-    let nom = 0, es = 0, ei = 0, tol = 0;
-    ui.chainRows.forEach(r => { if (r.sign === 1) { nom += r.nom; es += r.es; ei += r.ei; } else { nom -= r.nom; es -= r.ei; ei -= r.es; } tol += (r.es - r.ei); });
-    $('#calc-chain-out').innerHTML = `封闭环 A₀ = <strong>${fmt(nom, 3)}</strong>（ES <strong>${fmtSign(es)}</strong> / EI <strong>${fmtSign(ei)}</strong>）｜ T₀ = <strong>${fmt(tol, 3)} mm</strong>`;
-  }
-  function updateNormCalc() { /* Removed per PPT scope */ }
-  function updateLocCalc() {
-    if ($('#lc-mode').value === 'vblock') {
-      const td = Number($('#lc-td').value), ang = Number($('#lc-alpha').value), ref = $('#lc-ref').value;
-      const s = Math.sin(ang * Math.PI / 360), f = ref === 'bottom' ? (1 / s - 1) : (ref === 'top' ? (1 / s + 1) : (1 / s));
-      $('#lc-out').innerHTML = `公式：(T_d/2)·(1/sin(α/2)${ref === 'bottom' ? '−1' : (ref === 'top' ? '+1' : '')}) ⇒ <strong>Δ_dw = ${fmt(td * f / 2, 5)} mm</strong>`;
-    } else {
-      const tD = Number($('#lc-tD').value), td2 = Number($('#lc-td2').value), xmin = Number($('#lc-xmin').value), djb = Number($('#lc-djb').value);
-      $('#lc-out').innerHTML = `任意接触 Δⱼᵥ = <strong>${fmt(tD + td2 + xmin, 4)} mm</strong>（总 Δ_dw = <strong>${fmt(djb + tD + td2 + xmin, 4)} mm</strong>）<br/>单侧贴紧 Δⱼᵥ = <strong>${fmt((tD + td2) / 2, 4)} mm</strong>（总 Δ_dw = <strong>${fmt(djb + (tD + td2) / 2, 4)} mm</strong>）`;
-    }
+    $$('[data-cload]').forEach(b => b.onclick = () => {
+      const c = CALC_BANK.find(x => x.id === b.dataset.cload);
+      loadCalcPreset(c?.preset);
+    });
+    $$('[data-crate]').forEach(b => b.onclick = () => {
+      const [id, v] = b.dataset.crate.split(':');
+      state.calcDone = state.calcDone || {};
+      state.calcDone[id] = Number(v);
+      saveState(); renderChrome(); renderCalcList();
+    });
+    $$('[data-cfav]').forEach(b => b.onclick = () => toggleFav(b.dataset.cfav));
+    $$('[data-cchk-btn]').forEach(b => b.onclick = () => {
+      const id = b.dataset.cchkBtn;
+      const c = CALC_BANK.find(x => x.id === id);
+      const inp = $(`[data-cchk-in="${id}"]`);
+      const raw = (inp?.value || '').trim();
+      const num = Number(raw);
+      const ok = raw !== '' && Number.isFinite(num) && Math.abs(num - c.check.target) <= c.check.tol;
+      ui.calcSelf[id] = { val: raw, checked: true, ok };
+      if (ok && (state.calcDone?.[id] || 0) < 2) {
+        state.calcDone = state.calcDone || {};
+        state.calcDone[id] = 2;
+        saveState(); renderChrome(); toast('核对准确，已自动标记为掌握');
+      }
+      renderCalcList();
+    });
+    $$('[data-cchk-opt]').forEach(b => b.onclick = () => {
+      const [id, j] = b.dataset.cchkOpt.split(':');
+      const c = CALC_BANK.find(x => x.id === id);
+      const ok = Number(j) === c.check.ans;
+      ui.calcSelf[id] = { pick: Number(j), checked: true, ok };
+      renderCalcList();
+    });
   }
 
   // ==================== VIEW 6: ANALYSIS ====================
@@ -2767,9 +3814,9 @@ const FLASHCARDS = [
     <div class="card card-tight"><h4>二、判断题（10×1.5 = 15 分）</h4>${ex.tfs.map((q, i) => `<div style="padding:7px 0;border-bottom:1px dashed var(--border-soft);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div class="small" style="flex:1;min-width:220px;">${i + 1}. ${q.stem}${ex.submitted ? `<div class="xs text-muted">${q.ans ? '√' : '×'} · ${q.exp}</div>` : ''}</div><div style="display:flex;gap:5px;"><button type="button" class="btn btn-sm ${ex.ansTf[q.id] === true ? (ex.submitted ? (q.ans === true ? 'btn-ok' : 'btn-danger') : 'btn-primary') : 'btn-surface'}" data-ext="${q.id}:true" ${ex.submitted ? 'disabled' : ''}>√</button><button type="button" class="btn btn-sm ${ex.ansTf[q.id] === false ? (ex.submitted ? (q.ans === false ? 'btn-ok' : 'btn-danger') : 'btn-primary') : 'btn-surface'}" data-ext="${q.id}:false" ${ex.submitted ? 'disabled' : ''}>×</button></div></div>`).join('')}</div>
     <div class="card card-tight"><h4>三、填空题（11 道共 ${ex.fills.reduce((a, f) => a + f.blanks.length, 0)} 空，15 分）</h4>${ex.fills.map((f, i) => { let k = 0; const vs = ex.ansFill[f.id] || []; return `<div class="small" style="padding:7px 0;border-bottom:1px dashed var(--border-soft);line-height:2;">${i + 1}. ${esc(f.stem).replace(/___/g, () => { const j = k++; return `<input class="input-inline ${ex.submitted ? (f.blanks[j].accept.some(a => normText(a) === normText(vs[j])) ? 'ok' : 'err') : ''}" data-exf="${f.id}:${j}" value="${esc(vs[j] || '')}" ${ex.submitted ? 'disabled' : ''}/>`; })}${ex.submitted ? `<div class="xs text-teal">参考：${f.blanks.map(b => b.ans).join(' / ')}</div>` : ''}</div>`; }).join('')}</div>
     <div class="card card-tight"><h4>四、简答题（6×5 = 30 分）</h4>${ex.sas.map((q, i) => `<div style="padding:7px 0;border-bottom:1px dashed var(--border-soft);"><div class="fw-700 small">${i + 1}. ${esc(q.q)}</div>${ex.submitted ? `<details class="collapsible"><summary>看采分点</summary><div class="sa-body">${q.html.replace(/\[\[(.+?)\]\]/g, '<strong>$1</strong>')}</div><select class="select" data-exs="${q.id}">${[0,1,2,3,4,5].map(n => `<option value="${n}" ${Number(ex.selfSa[q.id] || 0) === n ? 'selected' : ''}>${n} 分</option>`).join('')}</select></details>` : `<textarea class="textarea" style="width:100%;min-height:48px;margin-top:4px;" placeholder="草稿要点…"></textarea>`}</div>`).join('')}</div>
-    <div class="card card-tight"><h4>五、计算题（10 分）</h4><div class="fw-700 small">${esc(ex.calc.title)}</div><p class="small">${ex.calc.problem}</p>${ex.submitted ? `<details class="collapsible" open><summary>分步解答</summary><ol class="step-list">${ex.calc.steps.map(x => `<li>${x}</li>`).join('')}</ol><select class="select" id="ex-sc">${[0,2,4,6,8,10].map(n => `<option value="${n}" ${Number(ex.selfCalc) === n ? 'selected' : ''}>${n} 分</option>`).join('')}</select></details>` : ''}</div>
+    <div class="card card-tight"><h4>五、计算题（10 分）</h4><div class="fw-700 small">${esc(ex.calc.title)}</div><p class="small">${ex.calc.problem}</p>${getCalcSvg(ex.calc.svgType) ? `<div class="svg-stage calc-svg-box compact" style="margin:8px 0;">${getCalcSvg(ex.calc.svgType)}</div>` : ''}${ex.submitted ? `<details class="collapsible" open><summary>分步解答（答案：${esc(ex.calc.finalAns)}）</summary><ol class="step-list">${ex.calc.steps.map(x => `<li>${x}</li>`).join('')}</ol>${ex.calc.trapNote ? `<div class="calc-trap-note"><strong>易错提醒：</strong>${esc(ex.calc.trapNote)}</div>` : ''}${ex.calc.rubric ? `<div class="calc-rubric"><strong>10 分采分参考：</strong>${esc(ex.calc.rubric)}</div>` : ''}<div style="margin-top:8px;">自评：<select class="select" id="ex-sc">${[0,2,4,6,8,10].map(n => `<option value="${n}" ${Number(ex.selfCalc) === n ? 'selected' : ''}>${n} 分</option>`).join('')}</select></div></details>` : ''}</div>
     <div class="card card-tight"><h4>六、分析题（2×5 = 10 分）</h4><div class="small" style="margin-bottom:8px;"><strong>1.</strong> ${esc(ex.anas[0].title)}：${ex.anas[0].desc}${ex.submitted ? `<div class="explain-box ok" style="font-size:12px;">${esc(ex.anas[0].tag)} · ${ex.anas[0].explain} <select class="select" id="ex-sa0">${[0,1,2,3,4,5].map(n => `<option value="${n}" ${Number(ex.selfAna[0]) === n ? 'selected' : ''}>${n} 分</option>`).join('')}</select></div>` : ''}</div><div class="small"><strong>2.</strong> 说明 ${ex.anas[1].data.map(x => `「${x.part}」`).join('、')} 的问题及改进。${ex.submitted ? `<div class="explain-box ok" style="font-size:12px;">${ex.anas[1].data.map(x => `<div><strong>${esc(x.part)}</strong>：${x.bad} → ${x.fix}</div>`).join('')} <select class="select" id="ex-sa1">${[0,1,2,3,4,5].map(n => `<option value="${n}" ${Number(ex.selfAna[1]) === n ? 'selected' : ''}>${n} 分</option>`).join('')}</select></div>` : ''}</div></div>
-    <div class="card card-tight"><h4>七、绘图题（10 分）</h4><p class="small">绘制外圆车刀 Pᵣ（俯视）、Pₒ（主剖面）、Pₛ 三视图并标出 κᵣ、κᵣ′、γ₀、α₀、λₛ、α₀′。</p>${ex.submitted ? `<div class="alert info">可去「3D 互动演示」或「计算与绘图」自检！自评：<select class="select" id="ex-sd">${[0,2,4,6,8,10].map(n => `<option value="${n}" ${Number(ex.selfDraw) === n ? 'selected' : ''}>${n} 分</option>`).join('')}</select></div>` : ''}</div>`;
+    <div class="card card-tight"><h4>七、绘图题（10 分）</h4><p class="small">绘制外圆车刀 Pᵣ（俯视）、Pₒ（主剖面）、Pₛ 及 Pₒ′（副剖面）四视图，标出 κᵣ、κᵣ′、γ₀、α₀、λₛ、α₀′ 与运动方向 f / v꜀。</p>${ex.submitted ? `<details class="collapsible"><summary>展开标准四视图参考（45° 外圆车刀）与评分细则</summary><div class="svg-stage" style="margin-top:8px;"><div class="tool-bp-grid">${toolSvgsHtml({ go: 15, ao: 8, kr: 45, krp: 15, ls: 0, aop: 6 }, true, 'ex')}</div></div><div class="calc-rubric"><strong>评分要点（10 分）：</strong>① Pᵣ/Pₛ/Pₒ/Pₒ′ 平面与剖切符号 O—O / O′—O′（3 分）；② κᵣ 与 κᵣ′ 及进给 f（2 分）；③ γ₀ 与 α₀ 正负位置（2 分）；④ λₛ 正负规定（2 分）；⑤ 副后角 α₀′ 注于 Pₒ′ 内（1 分）。</div></details><div class="alert info" style="margin-top:8px;">可去「3D 互动演示」或「计算与绘图」对比细节！自评：<select class="select" id="ex-sd">${[0,2,4,6,8,10].map(n => `<option value="${n}" ${Number(ex.selfDraw) === n ? 'selected' : ''}>${n} 分</option>`).join('')}</select></div>` : ''}</div>`;
     if ($('#btn-ex-sub')) $('#btn-ex-sub').onclick = submitExam;
     if ($('#btn-ex-save')) $('#btn-ex-save').onclick = saveExamScore;
     $('#btn-ex-new').onclick = startNewExam;
@@ -2817,15 +3864,16 @@ const FLASHCARDS = [
     } else {
       Object.keys(state.favs).forEach(k => {
         const [t, id] = k.split(':');
-        const map = { mcq: [MCQ_BANK, '单选'], tf: [TF_BANK, '判断'], fill: [FILL_BANK, '填空'], sa: [SA_BANK, '简答'] }[t];
+        const map = { mcq: [MCQ_BANK, '单选'], tf: [TF_BANK, '判断'], fill: [FILL_BANK, '填空'], sa: [SA_BANK, '简答'], calc: [CALC_BANK, '计算'] }[t];
         const q = map && map[0].find(x => x.id === id); if (q) items.push({ type: t, q, label: map[1] });
       });
     }
     const wrap = $('#review-list');
     if (!items.length) { wrap.innerHTML = `<div class="empty-state">${ui.reviewMode === 'wrong' ? '暂无错题，保持状态！' : '尚未收藏题目。'}</div>`; return; }
     wrap.innerHTML = items.map(it => {
-      const q = it.q, ans = it.type === 'mcq' ? `答案 ${'ABCD'[q.ans]} · ${q.exp}` : it.type === 'tf' ? `答案 ${q.ans ? '√' : '×'} · ${q.exp}` : it.type === 'fill' ? `参考：${q.blanks.map(b => b.ans).join(' / ')} · ${q.exp}` : `口诀：${q.mnemonic}`;
-      return `<article class="card card-tight"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;"><div><span class="badge badge-primary">${it.label}</span> <span class="badge badge-neutral">Ch.${q.ch}</span></div><button type="button" class="btn btn-sm btn-ghost" data-rv="${ui.reviewMode}:${it.type}:${q.id}">${ui.reviewMode === 'wrong' ? '重做移除' : '取消收藏'}</button></div><div class="fw-700 small" style="margin-bottom:3px;">${it.type === 'sa' ? esc(q.q) : q.stem}</div><div class="xs text-muted">${ans}</div></article>`;
+      const q = it.q, ans = it.type === 'mcq' ? `答案 ${'ABCD'[q.ans]} · ${q.exp}` : it.type === 'tf' ? `答案 ${q.ans ? '√' : '×'} · ${q.exp}` : it.type === 'fill' ? `参考：${q.blanks.map(b => b.ans).join(' / ')} · ${q.exp}` : it.type === 'calc' ? `答案：${q.finalAns} · ${q.src}` : `口诀：${q.mnemonic}`;
+      const titleTxt = it.type === 'sa' ? esc(q.q) : (it.type === 'calc' ? esc(q.title) : q.stem);
+      return `<article class="card card-tight"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;"><div><span class="badge badge-primary">${it.label}</span> <span class="badge badge-neutral">Ch.${q.ch}</span></div><button type="button" class="btn btn-sm btn-ghost" data-rv="${ui.reviewMode}:${it.type}:${q.id}">${ui.reviewMode === 'wrong' ? '重做移除' : '取消收藏'}</button></div><div class="fw-700 small" style="margin-bottom:3px;">${titleTxt}</div><div class="xs text-muted">${ans}</div></article>`;
     }).join('');
     $$('[data-rv]', wrap).forEach(b => b.onclick = () => {
       const [m, t, id] = b.dataset.rv.split(':');
@@ -2843,7 +3891,7 @@ const FLASHCARDS = [
       TF_BANK.forEach((q, i) => { if ((q.stem + q.exp).toLowerCase().includes(k)) res.push({ type: '判断', tab: 'quiz', qtype: 'tf', idx: i, title: q.stem, sub: `Ch.${q.ch}` }); });
       FILL_BANK.forEach((q, i) => { if ((q.stem + q.exp).toLowerCase().includes(k)) res.push({ type: '填空', tab: 'quiz', qtype: 'fill', idx: i, title: q.stem, sub: `Ch.${q.ch}` }); });
       SA_BANK.forEach(s => { if ((s.q + s.html).toLowerCase().includes(k)) res.push({ type: '简答', tab: 'sa', title: s.q, sub: `Ch.${s.ch}` }); });
-      CALC_BANK.forEach(c => { if ((c.title + c.problem).toLowerCase().includes(k)) res.push({ type: '计算', tab: 'calc', title: c.title, sub: c.src }); });
+      CALC_BANK.forEach(c => { if ((c.title + c.problem + c.finalAns + (c.trapNote || '') + (c.steps || []).join(' ')).toLowerCase().includes(k)) res.push({ type: '计算', tab: 'calc', title: c.title, sub: c.src }); });
     }
     const wrap = $('#search-results');
     if (!k) { wrap.innerHTML = `<p class="small text-muted">试着搜：<code>刃倾角</code>、<code>硬质合金</code>、<code>积屑瘤</code>、<code>削边销</code>、<code>例 9</code>、<code>表 6-1</code>、<code>磨削热</code>…</p>`; return; }
@@ -2860,7 +3908,7 @@ const FLASHCARDS = [
     else if (state.tab === 'lab3d') renderLab3D();
     else if (state.tab === 'quiz') renderQuiz();
     else if (state.tab === 'sa') renderShortAnswers();
-    else if (state.tab === 'calc') { renderToolLab(); renderCalcList(); renderChainCalc(); updateNormCalc(); updateLocCalc(); }
+    else if (state.tab === 'calc') { renderToolLab(); setCalcTab(ui.calcTab); renderCalcList(); }
     else if (state.tab === 'analysis') renderAnalysis();
     else if (state.tab === 'exam') renderExam();
     else if (state.tab === 'atlas') renderAtlas();
@@ -2901,16 +3949,27 @@ const FLASHCARDS = [
     $$('#sa-mode-tabs .seg-tab').forEach(b => b.onclick = () => { ui.saMode = b.dataset.samode; renderShortAnswers(); });
     $$('#sa-status-chips .chip').forEach(b => b.onclick = () => { ui.saFilter = b.dataset.saflt; renderShortAnswers(); });
     $$('#calc-cat-chips .chip').forEach(b => b.onclick = () => { ui.calcCat = b.dataset.ccat; renderCalcList(); });
-    [['sl-go', 'go'], ['sl-ao', 'ao'], ['sl-kr', 'kr'], ['sl-krp', 'krp'], ['sl-ls', 'ls']].forEach(([id, k]) => $('#' + id).oninput = e => { ui.tool[k] = Number(e.target.value); renderToolLab(); });
-    $('#btn-tool-labels').onclick = () => { ui.tool.showLabels = !ui.tool.showLabels; renderToolLab(); };
-    $('#btn-tool-reset').onclick = () => { ui.tool = { go: 15, ao: 8, kr: 45, krp: 15, ls: 0, showLabels: true }; $('#sl-go').value = 15; $('#sl-ao').value = 8; $('#sl-kr').value = 45; $('#sl-krp').value = 15; $('#sl-ls').value = 0; renderToolLab(); };
-    $('#btn-chain-add').onclick = () => { ui.chainRows.push({ name: '新环', nom: 10, es: 0.05, ei: -0.05, sign: 1 }); renderChainCalc(); };
-    ['lc-mode', 'lc-td', 'lc-alpha', 'lc-ref', 'lc-tD', 'lc-td2', 'lc-xmin', 'lc-djb'].forEach(id => $('#' + id).oninput = () => {
-      const isV = $('#lc-mode').value === 'vblock';
-      $('#lc-vblock-box').classList.toggle('hidden', !isV);
-      $('#lc-mandrel-box').classList.toggle('hidden', isV);
-      updateLocCalc();
-    });
+    $$('#tool-mode-tabs .seg-tab').forEach(b => b.onclick = () => { ui.toolMode = b.dataset.tmode; renderToolLab(); });
+    if ($('#btn-drill-reset')) $('#btn-drill-reset').onclick = () => { ui.drillAns = {}; renderToolDrill(); };
+    [['sl-go', 'go'], ['sl-ao', 'ao'], ['sl-kr', 'kr'], ['sl-krp', 'krp'], ['sl-ls', 'ls'], ['sl-aop', 'aop']].forEach(([id, k]) => $('#' + id).oninput = e => { ui.tool[k] = Number(e.target.value); renderToolLab(); });
+    $('#btn-tool-reset').onclick = () => {
+      ui.tool = { go: 15, ao: 8, kr: 45, krp: 15, ls: 0, aop: 6, showLabels: ui.toolMode !== 'blind' };
+      $('#sl-go').value = 15; $('#sl-ao').value = 8; $('#sl-kr').value = 45; $('#sl-krp').value = 15; $('#sl-ls').value = 0; $('#sl-aop').value = 6;
+      renderToolLab();
+    };
+    $$('#calc-wb-tabs .seg-tab').forEach(b => b.onclick = () => setCalcTab(b.dataset.ctab));
+    $$('#chain-mode-tabs .seg-tab').forEach(b => b.onclick = () => { ui.chainMode = b.dataset.chmode; ui.calcPreset = 'custom'; renderChainCalc(); });
+    $('#btn-chain-ex9').onclick = () => applyChainPreset('ex9');
+    $('#btn-chain-ex516').onclick = () => applyChainPreset('ex516');
+    $('#btn-chain-blank').onclick = () => applyChainPreset('blank');
+    $('#btn-chain-add').onclick = () => { ui.chainRows.push({ name: 'A新', nom: 10, es: 0.05, ei: -0.05, sign: 1 }); ui.calcPreset = 'custom'; renderChainCalc(); };
+    ['ch-a0-name', 'ch-a0-nom', 'ch-a0-es', 'ch-a0-ei', 'ch-x-sign'].forEach(id => $('#' + id).oninput = updateChainResult);
+    $('#btn-loc-ex1').onclick = () => { $('#lc-mode').value = 'vblock'; $('#lc-td').value = 0.016; $('#lc-alpha').value = 90; $('#lc-ref').value = 'bottom'; updateLocCalc(); };
+    $('#btn-loc-a60').onclick = () => { $('#lc-mode').value = 'vblock'; $('#lc-td').value = 0.016; $('#lc-alpha').value = 60; $('#lc-ref').value = 'bottom'; updateLocCalc(); };
+    $('#btn-loc-a120').onclick = () => { $('#lc-mode').value = 'vblock'; $('#lc-td').value = 0.016; $('#lc-alpha').value = 120; $('#lc-ref').value = 'bottom'; updateLocCalc(); };
+    $('#btn-loc-h7g6').onclick = () => { $('#lc-mode').value = 'mandrel'; $('#lc-tD').value = 0.021; $('#lc-td2').value = 0.013; $('#lc-xmin').value = 0.007; $('#lc-djb').value = 0.023; updateLocCalc(); };
+    ['lc-mode', 'lc-td', 'lc-alpha', 'lc-ref', 'lc-tD', 'lc-td2', 'lc-xmin', 'lc-djb'].forEach(id => $('#' + id).oninput = updateLocCalc);
+    ['sys-y', 'sys-y0', 'sys-steady', 'tm-tb', 'tm-ta', 'tm-ks', 'tm-kr', 'tm-tpz', 'tm-n'].forEach(id => $('#' + id).oninput = updateSysCalc);
     $$('#review-tabs .seg-tab').forEach(b => b.onclick = () => { ui.reviewMode = b.dataset.rmode; renderReview(); });
     if ($('#fc-card')) {
       const doFlip = () => { ui.fcFlipped = !ui.fcFlipped; renderFlashcard(); };
