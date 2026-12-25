@@ -25,7 +25,7 @@
     legacyCompat: true,
     allowGuestMode: false,
     autoMountUI: true,
-    gateSelector: '#gate',
+    gateSelector: '#rh-gate',
     buttonSelector: '#account',
     syncDebounceMs: 350,
     // 机械制造站已在 Supabase hub.site_answer_keys 录入 72 题答案，
