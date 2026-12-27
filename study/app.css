@@ -130,3 +130,11 @@
  .u-status{gap:20px}
 }
 
+
+#u-archive{background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:16px;padding:24px;max-width:min(90vw,420px);margin:auto}
+#u-archive::backdrop{background:#11223b88}
+#u-archive-close{font-size:14px;color:var(--primary)}
+#u-archive p{line-height:1.85;margin-top:16px;color:var(--fg-soft)}
+#u-archive #u-archive-message{color:var(--err)}
+#u-archive #u-archive-message:empty{display:none}
+

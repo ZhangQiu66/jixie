@@ -236,7 +236,43 @@ function download(){
 }
 initNav();
 $('#btn-theme-toggle').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';save()};
-$('#btn-open-search').onclick=showSearch;$('#btn-backup-open').onclick=download;
+$('#btn-open-search').onclick=showSearch;
+const archive=$('#u-archive'), archiveMsg=$('#u-archive-message'),file=$('#u-file');
+if(!archive)$('#btn-backup-open').onclick=download;
+else {
+$('#btn-backup-open').onclick=()=>{archiveMsg.textContent='';archive.showModal()};
+$('#u-archive-close').onclick=()=>archive.close();
+$('#u-export').onclick=download;
+$('#u-import').onclick=()=>file.click();
+file.onchange=async()=>{
+ const f=file.files[0];file.value='';if(!f)return;
+ try{
+  if(state.active){archiveMsg.textContent='请先完成正在进行的模考。';return}
+  if(f.size>524288)throw Error('size');
+  const input=JSON.parse(await f.text());
+  if(input.course!==id){archiveMsg.textContent='请选择「'+title+'」导出的存档。';return}
+  if(!input.answers||!input.done||!Array.isArray(input.history))throw Error('invalid');
+  const data=init();
+  const filter=(obj,keys,valid)=>Object.fromEntries(Object.entries(obj||{}).filter(([k,v])=>keys.includes(k)&&valid(k,v)));
+  const bool=(_,v)=>typeof v==='boolean';
+  const qkeys=qs.map(x=>x.keyId);
+  const valid=(k,v)=>Number.isFinite(v)&&(!item(k).options||Number.isInteger(v)&&v>=0&&v<item(k).options.length);
+  data.last=section(input.last)?.keyId||'';
+  data.theme=input.theme==='dark'?'dark':'light';
+  data.done=filter(input.done,secs.map(x=>x.keyId),bool);
+  data.examples=filter(input.examples,exs.map(x=>x.keyId),bool);
+  data.stars=filter(input.stars,qkeys,(_,v)=>v===true);
+  data.answers=filter(input.answers,qkeys,valid);
+  if(!isOR)data.entries=filter(input.entries,entries.map((_,i)=>String(i)),bool);
+  data.history=input.history.slice(0,30).filter(h=>h&&Number.isFinite(h.end)&&Array.isArray(h.ids)&&h.ids.length===20&&new Set(h.ids).size===20&&h.ids.every(k=>qkeys.includes(k))).map(h=>{
+    const responses=filter(h.responses,h.ids,valid);
+    return {ids:h.ids,end:h.end,responses,score:5*count(h.ids,k=>ok(item(k),responses[k]))};
+  });
+  if(!confirm('恢复「'+title+'」的 '+Object.keys(data.answers).length+' 道练习和 '+data.history.length+' 次模考记录？将覆盖当前科目进度，并同步到其他设备。'))return;
+  state=data;ch=section(data.last)?.ch||1;tab='dash';group=0;archive.close();save();dashboard();
+ }catch{archiveMsg.textContent='文件无效，请使用本课程导出的 JSON 存档。'}
+};
+}
 input.oninput=searchFor;$('#st-search header button').innerHTML=icon('close');$('#st-search header button').onclick=()=>search.close();
 search.onclick=e=>{if(e.target===search)search.close()};
 document.addEventListener('click',e=>{
@@ -248,7 +284,7 @@ document.addEventListener('click',e=>{
 });
 root.addEventListener('change',e=>{if(e.target.dataset.pick)act(e.target.dataset.pick+':'+e.target.value)});
 document.addEventListener('keydown',e=>{
- if(!ready||!$('#rh-gate').hidden||document.querySelector('.rh-modal-backdrop:not([hidden])'))return;
+ if(!ready||archive?.open||!$('#rh-gate').hidden||document.querySelector('.rh-modal-backdrop:not([hidden])'))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();showSearch();return}
  if(search.open||e.target.closest('input,textarea,select')||!$('.u-stem'))return;
  const key='abcd'.indexOf(e.key.toLowerCase());

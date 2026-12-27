@@ -1705,7 +1705,7 @@ body[data-theme="dark"] .wiki-popover {
     #account { max-width: 112px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     @media (max-width: 600px) { #account { max-width: 70px; padding: 5px 8px; } }
   </style>
-<link rel="stylesheet" href="./study/common.css?v=261227b">
+<link rel="stylesheet" href="./study/common.css?v=261227c">
 </head>
 <body data-course="jixie" data-root="../">
   <div class="app-shell">
@@ -2380,7 +2380,7 @@ body[data-theme="dark"] .wiki-popover {
         <button type="button" class="btn btn-sm btn-ghost" id="backup-close">关闭</button>
       </div>
       <div class="modal-body stack-md">
-        <p class="small text-muted" style="margin:0;">所有刷题记录、背诵评分与模考成绩均保存在本机浏览器中，互不影响。</p>
+        <p class="small text-muted" style="margin:0;">本账号的机械制造进度会自动同步。导入存档或清空进度会同步到其他设备。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-primary btn-sm" id="btn-export-json">导出 JSON 存档</button>
           <label class="btn btn-surface btn-sm" style="cursor:pointer;">导入存档<input type="file" id="input-import-json" accept="application/json" hidden/></label>
@@ -5710,12 +5710,17 @@ const CAD_ILLUS = {
     $('#backup-close').onclick = () => $('#backup-modal').classList.add('hidden');
     $('#backup-modal').onclick = e => { if (e.target.id === 'backup-modal') e.target.classList.add('hidden'); };
     $('#btn-export-json').onclick = () => {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({...state,course:'jixie'}, null, 2)], { type: 'application/json' }));
       a.download = '机械制造技术基础_复习存档.json'; a.click(); toast('已导出存档');
     };
     $('#input-import-json').onchange = e => {
-      const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
-      rd.onload = () => { try { state = Object.assign(defaultState(), JSON.parse(rd.result)); saveState(); renderAll(); $('#backup-modal').classList.add('hidden'); toast('导入成功'); } catch { toast('格式无效'); } };
+      const f = e.target.files[0]; e.target.value=''; if (!f) return; if(f.size>524288)return toast('文件过大，请选择复习站导出的存档'); const rd = new FileReader();
+      rd.onload = () => { try { 
+          const incoming=JSON.parse(rd.result);
+          if(!incoming || !incoming.mcq || !incoming.tf || !incoming.saRate || !(incoming.course ? incoming.course==='jixie' : !incoming.multi&&!incoming.matRate))return toast('请选择本课程的复习存档');
+          if(!confirm('确认导入「机械制造技术基础」存档？这会覆盖当前账号在这门课的进度，并同步到其他设备。'))return;
+          state=Object.assign(defaultState(),incoming,{tab:'dash'});
+          gotoTab('dash'); saveState(); renderAll(); $('#backup-modal').classList.add('hidden'); toast('导入成功'); } catch { toast('格式无效'); } };
       rd.readAsText(f);
     };
     $('#btn-reset-all').onclick = () => { if (confirm('清空全部刷题、背诵与模考记录？')) { state = defaultState(); saveState(); renderAll(); $('#backup-modal').classList.add('hidden'); toast('已清空'); } };
@@ -5823,6 +5828,6 @@ const CAD_ILLUS = {
 })();
 
   </script>
-<script src="./study/common.js?v=261227b"></script>
+<script src="./study/common.js?v=261227c"></script>
 </body>
 </html>
