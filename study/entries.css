@@ -1,0 +1,93 @@
+/* The ledger reflows to fit the width left by the course navigation. */
+.ent-lab{width:100%;min-width:0;container:entry / inline-size;color:var(--fg);font-variant-numeric:tabular-nums}
+.ent-lab [hidden]{display:none!important}
+.ent-sheet{--pad:clamp(14px,3cqi,32px);--cols:108px minmax(0,1fr) minmax(124px,26%) 42px;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:var(--pad);margin:0;min-width:0}
+.ent-lab :is(button,select,input){font:inherit;line-height:1.4;margin:0}
+.ent-lab :is(button,select){cursor:pointer}
+.ent-lab button:disabled{cursor:default}
+.ent-lab :is(input,select){display:block;min-width:0;width:100%;height:44px;background:var(--card);border:1px solid var(--border);color:var(--fg);padding:0 10px;font-size:15px;border-radius:8px}
+.ent-lab :is(input,select):hover{border-color:var(--primary)}
+.ent-tools,.ent-progress,.ent-facts,.ent-actions,.ent-pager,.ent-side,.ent-totals{display:flex;align-items:center}
+.ent-tools{justify-content:space-between;gap:12px;flex-wrap:wrap;scroll-margin-top:118px}
+.ent-lab .ent-picker{font-weight:600;width:auto;max-width:100%;height:42px;border-color:var(--border-soft);background:var(--surface);font-size:14px;text-overflow:ellipsis}
+.ent-progress{gap:17px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:14px}
+.ent-progress .ent-missed{color:var(--err);padding:8px 0;border:none;background:none;font-weight:600}
+.ent-missed:hover:not(:disabled){text-decoration:underline;text-underline-offset:4px}
+.ent-missed:disabled{color:var(--muted);font-weight:400}
+.ent-sheet .ent-prompt{font-size:clamp(17px,2.4cqi,20px);font-weight:600;line-height:1.7;max-width:42em;margin:20px 0 8px;text-wrap:pretty}
+.ent-facts{gap:12px;font-size:13px;color:var(--muted);margin:0 0 20px;flex-wrap:wrap}
+.ent-facts span+span{border-left:1px solid var(--border);padding-left:12px;line-height:1.1}
+.ent-book{border-block:1px solid var(--border)}
+.ent-head,.ent-row{display:grid;grid-template-columns:var(--cols);align-items:center;gap:14px}
+.ent-head{padding:10px 0;font-size:13px;color:var(--muted)}
+.ent-head span:last-child{text-align:right}
+.ent-row{border-top:1px solid var(--border-soft);padding:12px 0}
+.ent-side{padding:3px;background:var(--surface);border:1px solid var(--border-soft);border-radius:9px;gap:3px;min-width:0}
+.ent-side button{min-width:0;flex:1;height:36px;font-size:15px;font-weight:600;display:grid;place-items:center;color:var(--muted);border:0;border-radius:6px;background:none;padding:0}
+.ent-side [aria-pressed=true]{background:var(--primary-soft);color:var(--primary);box-shadow:0 1px 2px #20397b0a}
+.ent-side [aria-pressed=false]:hover{color:var(--fg)}
+.ent-amount{position:relative;display:flex;align-items:center;min-width:0}
+.ent-amount>span{position:absolute;left:12px;color:var(--muted);font-size:14px;pointer-events:none}
+.ent-lab .ent-value{padding:0 12px 0 28px;text-align:right;font-variant-numeric:tabular-nums}
+.ent-lab [aria-invalid=true]{border-color:var(--err)}
+.ent-lab .ent-remove,.ent-lab .ent-add{border:0;display:inline-flex;align-items:center;justify-content:center;background:transparent;border-radius:8px;height:44px}
+.ent-lab .ent-remove{color:var(--muted);width:42px;padding:0}
+.ent-lab .ent-remove:not(:disabled):hover{color:var(--err);background:var(--err-soft)}
+.ent-lab .ent-remove:disabled{opacity:.3}
+.ent-lab .ent-add{color:var(--primary);font-weight:600;gap:6px;padding:0 10px;margin:0 0 10px -4px}
+.ent-lab .ent-add:hover{background:var(--primary-soft)}
+.ent-totals{gap:10px clamp(16px,4cqi,54px);flex-wrap:wrap;justify-content:flex-start;background:var(--surface);padding:15px 18px;border-top:1px solid var(--border-soft);overflow-wrap:anywhere;font-size:13px;color:var(--muted)}
+.ent-totals strong{display:block;color:var(--fg);font-size:clamp(16px,2.3cqi,20px);font-weight:650}
+.ent-totals>span{margin-left:auto;font-size:14px;font-weight:600}
+.ent-good{color:var(--ok)}
+.ent-bad,.ent-alert{color:var(--err)}
+.ent-alert{margin-top:12px;font-size:14px}
+.ent-actions{margin-top:22px;gap:10px;flex-wrap:wrap}
+.ent-pager{margin-left:auto;gap:10px}
+.ent-actions .st-btn{min-height:44px}
+.ent-answer{border-top:1px solid var(--border);padding-top:20px;margin-top:20px;scroll-margin-block:120px 20px}
+.ent-verdict{font-size:17px;font-weight:700}
+.ent-answer p{margin:5px 0 0;color:var(--fg-soft);line-height:1.8;text-wrap:pretty}
+.ent-reference{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4cqi,48px);margin-top:16px}
+.ent-reference h4{margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:500}
+.ent-refrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;border-top:1px solid var(--border-soft);padding:8px 0}
+.ent-refrow span{font-size:13px;color:var(--primary)}
+.ent-refrow b{font-weight:500}
+.ent-refrow strong{font-weight:600}
+@container entry (max-width:630px){
+  .ent-sheet{--cols:92px minmax(0,1fr) minmax(112px,25%) 40px}
+  .ent-row,.ent-head{gap:8px}
+  .ent-lab .ent-remove{width:40px}
+  .ent-reference{grid-template-columns:minmax(0,1fr)}
+  .ent-lab :is(input,select){font-size:16px}
+  .ent-lab .ent-picker{font-size:14px}
+  .ent-actions .st-btn{padding:9px 13px}
+}
+@container entry (max-width:505px){
+  .ent-tools{gap:4px}
+  .ent-lab .ent-picker,.ent-progress{width:100%}
+  .ent-progress{font-size:13px}
+  .ent-sheet .ent-prompt{margin:8px 0}
+  .ent-facts{gap:8px;margin-bottom:14px;font-size:12px}
+  .ent-facts span+span{padding-left:8px}
+  .ent-head{display:none}
+  .ent-row{grid-template-columns:94px minmax(0,1fr) 40px;grid-template-areas:"side account account" "amount amount remove";gap:9px}
+  .ent-row:first-child{border-top:none}
+  .ent-side{grid-area:side}
+  .ent-account{grid-area:account}
+  .ent-amount{grid-area:amount}
+  .ent-remove{grid-area:remove}
+  .ent-totals{padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ent-totals>span{margin-left:0;grid-column:1/-1}
+  .ent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+  .ent-pager{display:contents}
+  .ent-actions .st-btn{padding:8px 6px}
+}
+@container entry (max-width:320px){
+  .ent-sheet{padding:12px}
+  .ent-row{grid-template-columns:1fr 40px;grid-template-areas:"side remove" "account account" "amount amount"}
+  .ent-totals{padding:10px 6px}
+  .ent-totals strong{font-size:14px}
+  .ent-lab .ent-picker{font-size:13px;padding:0 6px}
+  .ent-refrow{gap:8px}
+}
